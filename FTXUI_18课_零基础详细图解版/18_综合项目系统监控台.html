@@ -1,0 +1,192 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>第十八课：综合项目——FTXUI 系统监控控制台 | FTXUI 从零学习</title><meta name="description" content="把前 17 课整合成可扩展的 TUI 项目：事件树、视觉树、导航、卡片、表格、图表、状态、后台更新与工程结构。"><style>
+:root{--bg:#eef3f2;--paper:#fff;--ink:#172c31;--muted:#617579;--line:#dce6e3;--teal:#087f76;--teal2:#20a99b;--mint:#e8f7f3;--blue:#eaf2fb;--gold:#fff5dd;--rose:#fff0f2;--code:#102329;--code-ink:#d9eeee;--shadow:0 18px 48px rgba(17,53,56,.08);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.82 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.topbar{position:sticky;top:0;z-index:20;background:rgba(16,35,41,.97);color:#e9f7f4;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}.top-inner{max-width:1480px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.08em}.brand small{display:block;color:#9fc5bf;font-size:10px;letter-spacing:.16em;font-weight:650}.top-links{display:flex;gap:12px;flex-wrap:wrap}.top-links a{color:#c7e6e0;font-size:13px}.shell{max-width:1480px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}.sidebar{position:sticky;top:78px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 98px);overflow:auto}.side-label{font-size:11px;font-weight:850;letter-spacing:.14em;color:#829492;margin:4px 0 12px}.side-nav{display:grid;gap:3px}.side-nav a{display:block;padding:7px 10px;border-radius:9px;color:#4c6264;font-size:13px;line-height:1.5}.side-nav a:hover{background:var(--mint);color:var(--teal);text-decoration:none}.side-nav a.sub{padding-left:22px;font-size:12px;color:#718487}.main{min-width:0}.hero{background:linear-gradient(125deg,#102d34,#164f50 58%,#237f79);color:#effaf7;border-radius:24px;padding:34px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"FTXUI";position:absolute;right:24px;bottom:-34px;font-size:120px;line-height:1;font-weight:900;letter-spacing:-.08em;color:rgba(255,255,255,.045);pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#9fd6cc;font-weight:800}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:10px 0 12px;letter-spacing:-.03em}.hero p{max-width:850px;color:#d5ebe6;margin:0}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 10px;font-size:12px;color:#e0f2ee}.content{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px 40px;margin-top:22px;box-shadow:var(--shadow)}h2{font-size:25px;line-height:1.35;margin:42px 0 14px;padding-top:8px;letter-spacing:-.02em}h2:first-child{margin-top:0}h3{font-size:19px;margin:28px 0 10px;line-height:1.45}h4{font-size:16px;margin:22px 0 8px}p{margin:10px 0 15px}ul,ol{padding-left:24px}li{margin:6px 0}strong{color:#173b3c}.lead{font-size:17px;color:#38575a}.muted{color:var(--muted)}.small{font-size:13px}.callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;background:#f5fbf9;margin:18px 0}.callout.warn{border-left-color:#d79b2d;background:#fffaf0}.callout.info{border-left-color:#528bc8;background:#f4f8fd}.callout.danger{border-left-color:#d36a71;background:#fff6f6}.callout strong{display:block;margin-bottom:4px}.diagram{white-space:pre;overflow:auto;background:#102329;color:#d9eeee;border-radius:13px;padding:18px 20px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:14px 0 20px}.code-wrap{position:relative;margin:16px 0 20px;background:var(--code);border-radius:14px;overflow:hidden;border:1px solid #25454a}.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#18353b;border-bottom:1px solid #2a4a4f;color:#9fc5bf;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.copy{border:1px solid #54757a;border-radius:7px;background:transparent;color:#d8eeea;padding:4px 9px;font-size:12px;cursor:pointer}.copy:hover{background:#28545a}.code-wrap pre{margin:0;padding:17px 19px;overflow:auto;color:var(--code-ink);font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Cascadia Code",monospace;tab-size:4}.code-wrap code{font:inherit;white-space:pre}.inline{background:#eaf3f1;color:#155b56;padding:2px 5px;border-radius:5px;font: .92em ui-monospace,monospace}table{border-collapse:collapse;width:100%;margin:15px 0 22px;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#f0f7f5;color:#25484a;font-weight:800}tr:nth-child(even) td{background:#fbfdfc}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.card h3,.card h4{margin-top:0}.card.tint{background:#f4faf8}.card.blue{background:#f4f8fd}.card.gold{background:#fffaf0}.card p:last-child{margin-bottom:0}.tag{display:inline-block;background:#e7f4f1;color:#17665f;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-right:5px}.steps{counter-reset:step;display:grid;gap:10px;margin:16px 0}.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}.step:before{counter-increment:step;content:counter(step);width:30px;height:30px;border-radius:50%;background:#e4f3ef;color:#087f76;font-weight:900;display:grid;place-items:center}.step p{margin:2px 0}.toc-note{padding:13px 15px;background:#f4f8fd;border-radius:11px;font-size:13px;color:#526b7d}.exercise{border:1px solid #d8e9e4;background:#f4faf8;border-radius:15px;padding:18px 20px;margin:20px 0}.exercise h3{margin:0 0 10px}.checklist{list-style:none;padding:0}.checklist li{padding-left:27px;position:relative}.checklist li:before{content:"□";position:absolute;left:0;color:var(--teal);font-size:18px;line-height:1.35}.details{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}.details summary{cursor:pointer;padding:12px 15px;background:#f7faf9;font-weight:750}.details .inside{padding:14px 17px}.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.swatch{border-radius:9px;min-height:48px;display:flex;align-items:end;padding:6px;color:white;font-size:11px;font-weight:750;text-shadow:0 1px 2px #0008}.progress-demo{height:12px;background:#e8eeec;border-radius:99px;overflow:hidden}.progress-demo span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2387d5,#9b7de6,#dc72a7)}.footer-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.footer-nav a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#f8fbfa;font-size:13px;font-weight:700}.source-list li{margin:8px 0;overflow-wrap:anywhere}.backtop{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:42px;height:42px;background:#143a3f;color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow)}.progressline{position:fixed;left:0;top:0;height:3px;background:#48c5ac;z-index:30;width:0}footer.site-footer{max-width:1480px;margin:0 auto;padding:0 22px 32px;color:#708184;font-size:12px}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:27px 26px}.hero{padding:28px}.hero:after{font-size:80px}}@media(max-width:620px){.top-inner{padding:10px 14px;align-items:flex-start;flex-direction:column}.top-links{gap:10px}.shell{margin:16px auto;padding:0 12px;gap:14px}.content{padding:22px 17px}.hero{padding:24px 20px}.two{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}table{display:block;overflow-x:auto;white-space:normal}.side-nav{grid-template-columns:1fr 1fr}.diagram{font-size:11px;padding:14px}.footer-nav{flex-direction:column}.hero:after{font-size:64px;right:12px}}
+@media print{body{background:#fff}.topbar,.sidebar,.backtop,.copy,.progressline{display:none!important}.shell{display:block;max-width:none;margin:0;padding:0}.hero,.content{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.content{padding:18px}.code-wrap{break-inside:avoid}.code-wrap pre{white-space:pre-wrap}.footer-nav{display:none}}
+
+.zero-start{margin:0 0 34px;padding:26px 28px;border:1px solid #d7e7e2;border-radius:18px;background:linear-gradient(180deg,#fbfefd,#f6faf9)}
+.zero-kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:#148477;margin-bottom:8px}
+.zero-start>h2{margin:4px 0 14px;padding:0;font-size:27px}.zero-start h3{margin-top:28px}.zero-start p{max-width:980px}
+.lesson-figure{margin:17px 0 24px;border:1px solid #dce8e4;border-radius:17px;padding:12px;background:#fff;box-shadow:0 8px 22px rgba(24,63,62,.05);overflow:hidden}
+.figure-top{display:flex;justify-content:space-between;gap:8px;padding:2px 5px 10px;color:#66817f;font-size:11px;font-weight:800;letter-spacing:.08em}
+.lesson-svg{display:block;width:100%;height:auto;border-radius:12px}.lesson-figure figcaption{padding:10px 6px 2px;color:#637777;font-size:12px;line-height:1.6}
+.line-explain{padding-left:24px}.line-explain li{padding:5px 0}.line-explain strong{color:#116e63}
+.mistake-list li{padding:5px 0}.beginner-bottom{margin-top:18px;padding:15px 17px;border-radius:12px;background:#eaf6f2;color:#315c55;font-size:14px}
+.zero-start table{font-size:13px}.zero-start th{white-space:normal}
+@media(max-width:620px){.zero-start{padding:19px 15px}.zero-start>h2{font-size:22px}.figure-top{font-size:10px}}
+@media print{.lesson-figure{break-inside:avoid;box-shadow:none}.zero-start{break-inside:auto}}
+</style></head><body><div class="progressline"></div><header class="topbar"><div class="top-inner"><div class="brand">FTXUI 从零学习<small>CPP TERMINAL UI · COURSE 18 / 18</small></div><nav class="top-links"><a href="index.html">课程首页</a><a href="01_认识FTXUI与基础渲染.html">第1课</a><a href="02_FTXUI布局系统.html">第2课</a><a href="03_FTXUI样式系统与主题设计.html">第3课</a><a href="04_FTXUI_Component交互系统.html">第4课</a><a href="17_工程化架构测试与排错.html">上一课</a></nav></div></header><div class="shell"><aside class="sidebar"><div class="side-label">本课目录 · CONTENTS</div><nav class="side-nav"><a href="#zero-start">从零基础开始：本课导读与图解</a><a href="#s1">项目目标与范围</a><a href="#s2">整体架构：Model、Services、Component、Renderer</a><a href="#s3">定义项目数据模型</a><a href="#s4">构建事件树：导航与页面组件</a><a href="#s5">构建视觉树：卡片、表格与布局</a><a href="#s6">模拟数据与刷新机制</a><a href="#s7">构建、验收与可扩展方向</a><a href="#s8">最终项目练习与官方资料</a></nav><div class="toc-note" style="margin-top:15px">学习基准：FTXUI 7.0.3 · C++17 · CMake · GCC / MSYS2 UCRT64。API 名称和示例以 7.0.3 官方文档为基准。</div></aside><main class="main"><section class="hero"><div class="eyebrow">LESSON 18 · ADVANCED FTXUI</div><h1>第十八课：综合项目——FTXUI 系统监控控制台</h1><p>把前 17 课整合成可扩展的 TUI 项目：事件树、视觉树、导航、卡片、表格、图表、状态、后台更新与工程结构。</p><div class="hero-meta"><span class="pill">FTXUI 7.0.3</span><span class="pill">C++17</span><span class="pill">零基础逐步讲解</span><span class="pill">SVG 效果图</span><span class="pill">原理解释</span><span class="pill">代码拆解</span><span class="pill">练习与排错</span></div></section><article class="content"><section class="zero-start" id="zero-start">
+<div class="zero-kicker">BEGINNER PATH · 从零开始的详细导读</div>
+<h2>先别急着背 API：先理解本课要解决什么问题</h2>
+<p class="lead">把前 17 课组合成一个完整的终端系统监控台：有导航、资源卡片、进程表格、设置页、状态更新和清楚的模块边界。</p>
+<div class="two">
+  <div class="card tint"><h3>用一个生活比喻理解</h3><p>把最终项目想成一个控制室：Model 是仪表数据，Service 是传感器，Component 是控制按钮和导航，Renderer 是仪表盘排版，App 是控制室的运行循环。</p></div>
+  <div class="card blue"><h3>需要哪些基础？</h3><p>建议先完成前 1—17 课的核心练习，尤其是事件树/视觉树、状态管理、表格、Canvas、动画和后台任务。</p></div>
+</div>
+<div class="callout info"><strong>零基础阅读方法</strong>先读术语表，再看效果图，接着沿着工作流程读代码。不要只记函数名称；每次看到一个 API，都问自己：它接收什么、修改什么、返回什么、什么时候执行？</div>
+<h3>1. 本课关键词：先把术语说清楚</h3>
+<p>下表中的词会在本课反复出现。先理解中文含义，再回到后面的代码中找出它出现的位置。C++/FTXUI 中同一个词可能有严格的类型含义，因此不要只靠日常语言猜测。</p>
+<table><thead><tr><th style="width:22%">术语</th><th>准确含义</th></tr></thead><tbody><tr><th>Snapshot</th><td>某一时刻的一组资源数据快照。</td></tr><tr><th>Service</th><td>负责采集或计算数据的模块；真实系统采集要按平台实现。</td></tr><tr><th>页面路由</th><td>根据当前选中页把事件交给对应页面组件。</td></tr><tr><th>Resource Card</th><td>显示单一资源指标的卡片，例如 CPU 使用率。</td></tr><tr><th>模拟数据</th><td>用可控数值验证 UI 的方式；不能把模拟数据标成真实系统数据。</td></tr><tr><th>刷新间隔</th><td>两次采集之间的时间间隔，决定数据更新频率。</td></tr></tbody></table>
+<h3>2. 一张图看懂本课的工作流程</h3>
+<p>阅读箭头时，从左向右理解：每一步都依赖上一步产生的信息。某些课程的最后一步是绘制，另一些课程的最后一步是事件消费或状态更新；不要把所有 API 都理解成“显示界面”。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 01</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 250" role="img" aria-label="本课工作流程" xmlns="http://www.w3.org/2000/svg"><title>本课工作流程</title><desc>从输入/状态到可见结果的完整路径</desc><defs><linearGradient id="flowbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff8f5"/><stop offset="1" stop-color="#f4f7fc"/></linearGradient></defs><rect x="1" y="1" width="998" height="248" rx="20" fill="url(#flowbg)" stroke="#dce8e4"/><text x="28" y="38" font-size="20" font-weight="800" fill="#17383b">本课工作流程</text><text x="28" y="62" font-size="11" letter-spacing="1.4" fill="#64807f">从输入/状态到可见结果的完整路径</text><rect x="24.0" y="94" width="176.0" height="112" rx="13" fill="#e7f4f1" stroke="#9acfc2"/><circle cx="46.0" cy="116" r="12" fill="#173e42"/><text x="46.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">1</text><text x="112.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Service 采</text><text x="112.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">集 / 生成 Sn</text><path d="M 203.0 150.0 L 214.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 208.0 145.0 L 214.0 150.0 L 208.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="218.0" y="94" width="176.0" height="112" rx="13" fill="#eaf2fb" stroke="#aac5e5"/><circle cx="240.0" cy="116" r="12" fill="#173e42"/><text x="240.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">2</text><text x="306.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Model 保存最</text><text x="306.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">新数据</text><path d="M 397.0 150.0 L 408.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 402.0 145.0 L 408.0 150.0 L 402.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="412.0" y="94" width="176.0" height="112" rx="13" fill="#fff4df" stroke="#e5c987"/><circle cx="434.0" cy="116" r="12" fill="#173e42"/><text x="434.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">3</text><text x="500.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Component</text><text x="500.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40"> 接收导航与设置事</text><path d="M 591.0 150.0 L 602.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 596.0 145.0 L 602.0 150.0 L 596.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="606.0" y="94" width="176.0" height="112" rx="13" fill="#f7ecf4" stroke="#d8b4d0"/><circle cx="628.0" cy="116" r="12" fill="#173e42"/><text x="628.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">4</text><text x="694.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Renderer </text><text x="694.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">绘制卡片/表格/图</text><path d="M 785.0 150.0 L 796.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 790.0 145.0 L 796.0 150.0 L 790.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="800.0" y="94" width="176.0" height="112" rx="13" fill="#eaf5eb" stroke="#a9d0ae"/><circle cx="822.0" cy="116" r="12" fill="#173e42"/><text x="822.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">5</text><text x="888.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">App 循环刷新并</text><text x="888.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">处理输入</text></svg><figcaption>流程图：把本课的关键操作按实际发生顺序连起来。</figcaption></figure>
+<h3>3. 先看效果图：最终界面大概是什么样</h3>
+<p>图中的终端窗口是教学示意图，使用 SVG 精确绘制了面板结构、标签和数值，便于观察布局关系。它不是从 FTXUI 程序截取的真实运行截图；实际字符边框、字体宽度、颜色和尺寸要以你本机运行结果为准。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 02</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 390" role="img" aria-label="最终效果示意：系统资源监控控制台" xmlns="http://www.w3.org/2000/svg"><title>最终效果示意：系统资源监控控制台</title><desc>FTXUI SYSTEM MONITOR · MOCK DATA DASHBOARD。教学示意图，不是实际程序截屏。</desc><defs><linearGradient id="termhead" x1="0" x2="1"><stop stop-color="#15323a"/><stop offset="1" stop-color="#205b5a"/></linearGradient></defs><rect x="1" y="1" width="998" height="388" rx="20" fill="#0e2028" stroke="#31545a"/><path d="M20 1 H980 Q999 1 999 20 V60 H1 V20 Q1 1 20 1" fill="url(#termhead)"/><circle cx="28" cy="30" r="6" fill="#ed7778"/><circle cx="49" cy="30" r="6" fill="#e7bd58"/><circle cx="70" cy="30" r="6" fill="#5fc49b"/><text x="95" y="35" fill="#e2f4ef" font-size="15" font-weight="800">最终效果示意：系统资源监控控制台</text><text x="965" y="35" fill="#9fc6bf" font-size="10" text-anchor="end" letter-spacing="1.1">FTXUI SYSTEM MONITOR · MOCK DATA DASHBOARD</text><text x="34" y="91" fill="#81b9b0" font-size="11" letter-spacing="1.5">TERMINAL PREVIEW / EDUCATIONAL MOCKUP</text><rect x="28.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">CPU</text><text x="46.0" y="173" fill="#f0fbf8" font-size="25" font-weight="800">52%</text><rect x="46.0" y="188" width="428.0" height="9" rx="5" fill="#29434a"/><rect x="46.0" y="188" width="222.6" height="9" rx="5" fill="#44c59d"/><text x="46.0" y="213" fill="#92aaa9" font-size="10">usage</text><rect x="508.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="526.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">MEMORY</text><text x="526.0" y="173" fill="#f0fbf8" font-size="25" font-weight="800">68%</text><rect x="526.0" y="188" width="428.0" height="9" rx="5" fill="#29434a"/><rect x="526.0" y="188" width="291.0" height="9" rx="5" fill="#44c59d"/><text x="526.0" y="213" fill="#92aaa9" font-size="10">usage</text><rect x="28.0" y="240.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="265" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">DISK</text><text x="46.0" y="301" fill="#f0fbf8" font-size="25" font-weight="800">41%</text><rect x="46.0" y="316" width="428.0" height="9" rx="5" fill="#29434a"/><rect x="46.0" y="316" width="175.5" height="9" rx="5" fill="#44c59d"/><text x="46.0" y="341" fill="#92aaa9" font-size="10">usage</text><rect x="508.0" y="240.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="526.0" y="265" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">NETWORK</text><text x="526.0" y="304" fill="#eff8f5" font-size="20" font-weight="800">18 MB/s</text><text x="526.0" y="329" fill="#92aaa9" font-size="11">throughput</text><text x="34" y="374" fill="#668b8a" font-size="10">图中数值和界面仅用于解释概念；真实输出以本机终端和程序运行为准。</text></svg><figcaption>效果示意：用于先建立“运行后会看到什么”的直观印象。不是实际运行截图。</figcaption></figure>
+<h3>4. 容易混淆的两种理解</h3>
+<p>初学者最容易把“看起来相似”的 API 当成同一种功能。左侧展示常见误区，右侧给出准确的判断方式。遇到问题时，先判断自己要解决的是布局、绘制、事件、状态还是线程问题，再选择对应 API。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 03</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 270" role="img" aria-label="常见误解与正确理解" xmlns="http://www.w3.org/2000/svg"><title>常见误解与正确理解</title><desc>左侧为常见误区，右侧为更可靠的处理方式。</desc><rect x="1" y="1" width="998" height="268" rx="20" fill="#f5f8f7" stroke="#dce8e4"/><text x="28" y="38" fill="#17383b" font-size="19" font-weight="800">常见误解与正确理解</text><rect x="26" y="58" width="454" height="184" rx="14" fill="#fff2f1" stroke="#e7b8b4"/><rect x="520" y="58" width="454" height="184" rx="14" fill="#edf8f3" stroke="#a9d6c4"/><text x="48" y="88" fill="#a84f52" font-size="14" font-weight="800">✕ 把采集、状态和 Renderer 写在一起</text><text x="542" y="88" fill="#167b63" font-size="14" font-weight="800">✓ 分离 Service / Model / Component / Renderer</text><text x="48" y="125" dy="0" fill="#674c4d" font-size="13">真实采集、数据刷新、页面焦点和绘制耦合，难以测试，也容易出现线程竞争。</text><text x="542" y="125" dy="0" fill="#3e6258" font-size="13">先用模拟快照验证 UI，再替换 Service 实现；主线程统一更新展示状态。</text><path d="M 486 150 H 514" stroke="#7b9992" stroke-width="2"/><path d="M 506 144 L 514 150 L 506 156" stroke="#7b9992" stroke-width="2" fill="none"/></svg><figcaption>对照图：把错误心智模型替换成更准确的模型。</figcaption></figure>
+<h3>5. 本课 API 对照：每个函数负责什么</h3>
+<p>API 名字只是入口，真正需要理解的是参数和副作用。下面把最常用的 API 按职责解释。参数的生命周期、指针/引用是否需要长期有效、返回值是否表示“已经处理”，都要结合具体函数看。</p>
+<table><thead><tr><th style="width:34%">API / 写法</th><th>作用与阅读重点</th></tr></thead><tbody><tr><th><code>MonitorSnapshot</code></th><td>保存一次采集结果的结构体，例如 CPU、内存、磁盘和进程列表。</td></tr><tr><th><code>Service::Collect()</code></th><td>负责读取系统数据并返回快照；真实实现有平台差异。</td></tr><tr><th><code>Container::Tab(...)</code></th><td>让当前选中页面接收事件。</td></tr><tr><th><code>flexbox / gridbox / hbox / vbox</code></th><td>组合资源卡片、表格和导航区域。</td></tr><tr><th><code>app.Post(task)</code></th><td>把后台快照交回主循环更新 Model。</td></tr><tr><th><code>app.RequestAnimationFrame()</code></th><td>请求刷新画面；它不负责采集系统指标。</td></tr></tbody></table>
+<h3>5.5 C++ 语法小词典：别被符号吓住</h3>
+<p>FTXUI 是 C++ 库，所以你看到的代码同时包含 C++ 语法和 FTXUI API。API 是库提供的名字；<code class="inline">auto</code>、<code class="inline">&amp;</code>、<code class="inline">[&amp;]</code>、<code class="inline">-&gt;</code> 则是 C++ 语言语法。先分清这两类，遇到编译错误时才知道应该查 FTXUI 文档还是 C++ 语法。</p>
+<table><thead><tr><th style="width:28%">C++ 写法</th><th>从零解释</th></tr></thead><tbody><tr><th><code>auto x = ...;</code></th><td>让编译器根据右侧表达式推导 x 的类型。auto 不是动态类型；变量创建后类型仍然固定。</td></tr><tr><th><code>std::string / std::vector</code></th><td>string 保存文本；vector 保存可增长的同类型元素序列。使用前分别包含 &lt;string&gt; / &lt;vector&gt;。</td></tr><tr><th><code>&amp;value</code></th><td>在表达式中通常表示取变量地址；在函数参数位置常用于把原变量交给控件引用/指针绑定，目的是让控件能更新原变量，而不是只得到一份副本。</td></tr><tr><th><code>[&amp;](...) { ... }</code></th><td>这是 Lambda 表达式。方括号是捕获列表；[&amp;] 表示按引用捕获外部变量，变量必须在回调使用期间仍然存活。</td></tr></tbody></table>
+<div class="callout info"><strong>一个特别容易误会的符号：&amp;</strong><code class="inline">Input(&amp;username)</code> 里的 <code class="inline">&amp;username</code> 是把已有变量交给控件绑定；<code class="inline">[&amp;]</code> 则是 Lambda 捕获列表，表示回调可以按引用访问外部变量。外观都有 &amp;，但语法位置不同，作用也不同。</div>
+<h3>6. 从一小段代码开始逐行读懂</h3>
+<p>下面不是要求你一次记住全部语法。先把代码看成一组明确步骤：声明数据、创建对象、组合结构、调用操作。C++ 的花括号、圆括号、指针、引用和 lambda 都有自己的语法含义；不要根据外观猜测。</p>
+<div class="code-wrap"><div class="code-head"><span>cpp · 本课微型示例</span><button class="copy" type="button">复制代码</button></div><pre><code>struct MonitorSnapshot {
+    int cpu_percent = 0;
+    int memory_percent = 0;
+    int disk_percent = 0;
+    int network_mbps = 0;
+};
+
+MonitorSnapshot snapshot;
+auto cpu_card = Renderer([&amp;] {
+    return vbox({
+        text(&quot;CPU&quot;) | bold,
+        gauge(snapshot.cpu_percent / 100.0f),
+        text(std::to_string(snapshot.cpu_percent) + &quot;%&quot;)
+    }) | borderRounded;
+});</code></pre></div>
+<ol class="line-explain"><li><strong>第 1 步：</strong>struct 定义一次系统快照包含哪些字段。</li><li><strong>第 2 步：</strong>snapshot 是当前 UI 使用的数据来源。</li><li><strong>第 3 步：</strong>Renderer 读取 cpu_percent，并将 0—100 的整数转换成 0.0—1.0 的进度比例。</li><li><strong>第 4 步：</strong>gauge 接收归一化比例；显示百分数的文字仍由程序单独生成。</li><li><strong>第 5 步：</strong>真实应用应由 Service 更新 snapshot，并在主线程中应用更新。</li><li><strong>第 6 步：</strong>采集失败时应增加状态字段，而不是把“未知”伪装成 0%。</li></ol>
+<div class="callout warn"><strong>初学者检查点</strong>如果这段代码编译失败，不要一次修改多个地方。先检查头文件是否包含、变量是否已声明、参数类型是否匹配、括号是否成对，再看 FTXUI API 是否与 7.0.3 版本一致。</div>
+<h3>7. 本课常见错误：先理解原因，再记修复方式</h3>
+<ul class="mistake-list"><li>把模拟数据标成真实 CPU 使用率：教学假数据必须明确标注。</li><li>后台线程直接改 Renderer 读取的 struct：需要 Post 或同步方案。</li><li>刷新过快：可能浪费 CPU，也不一定增加指标质量。</li><li>只在超宽终端测试：必须检查窄窗口下卡片换行、表格裁切与菜单可见性。</li><li>没有异常状态：采集失败、权限不足或平台不支持时，应显示 N/A/错误信息，而不是伪造 0%。</li></ul>
+<div class="beginner-bottom"><strong>建议学习顺序：</strong>先运行本课已有的最小示例 → 改一个参数观察变化 → 再读完整示例 → 最后完成课后练习。每次只改一个变量，观察因果关系，学习速度反而更快。</div>
+</section><h2 id="s1">1｜项目目标与范围</h2><p class="lead">最终项目是一个系统监控控制台。这里先实现可编译的模拟数据版本，用于验证 UI 架构与交互；系统真实指标采集属于独立服务层，应该根据目标操作系统分别实现。不要把未经验证的模拟值误认为真实 CPU、内存或网络数据。</p><table><thead><tr><th>模块</th><th>功能</th><th>对应课程知识</th></tr></thead><tbody><tr><td>顶部栏</td><td>应用名、状态、快捷提示</td><td>布局与主题</td></tr><tr><td>侧边导航</td><td>Dashboard / Processes / Settings</td><td>Menu、Container、焦点</td></tr><tr><td>资源卡片</td><td>CPU、Memory、Disk、Network</td><td>flexbox、gauge、Renderer</td></tr><tr><td>进程表</td><td>名称、PID、状态、模拟 CPU</td><td>Table、滚动、排序</td></tr><tr><td>设置页</td><td>主题、刷新间隔、监控开关</td><td>Radiobox、Toggle、Slider、Checkbox</td></tr><tr><td>通知层</td><td>确认对话框、详情窗口</td><td>Modal、Window、Stacked</td></tr><tr><td>数据刷新</td><td>后台模拟任务与主线程状态更新</td><td>App::Post、RequestAnimationFrame</td></tr></tbody></table><p>本项目先做模拟数据版本：重点是可维护结构和交互，不在本课假设 Windows/Linux 的系统指标 API 完全相同。真实采集需在 services 中按平台实现，再以统一数据结构交给 UI。</p><h2 id="s2">2｜整体架构：Model、Services、Component、Renderer</h2><div class="diagram">main.cpp
+  └── App 生命周期
+       ↓
+Application Model
+  ├── MonitorSnapshot
+  ├── Settings
+  └── UiState
+       ↑                  ↓
+Services              Components
+  ├── SystemProbe        ├── Navigation
+  └── RefreshWorker     ├── ResourceCard
+                         ├── ProcessTable
+                         └── SettingsPanel
+                              ↓
+                         Renderer / DOM</div><p>数据采集服务不直接知道 UI 长什么样；UI 不直接读取平台专属系统接口。Services 产生统一 Snapshot，Model 保存当前状态，Component 接收交互，Renderer 负责展示。这个边界能让模拟数据和真实数据互换。</p><h2 id="s3">3｜定义项目数据模型</h2><p>先定义和 FTXUI 无关的普通 C++ 结构。这样采集服务、测试和 UI 都可以共享数据模型。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>#pragma once
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct ProcessInfo {
+    int pid = 0;
+    std::string name;
+    double cpu_percent = 0.0;
+    std::string state;
+};
+
+struct MonitorSnapshot {
+    int cpu_percent = 0;
+    int memory_percent = 0;
+    int disk_percent = 0;
+    int network_mbps = 0;
+    std::vector&lt;ProcessInfo&gt; processes;
+};
+
+struct Settings {
+    bool monitoring_enabled = true;
+    int refresh_interval_ms = 1000;
+    std::string theme = &quot;Dark&quot;;
+};</code></pre></div><p>这里的百分比与吞吐量都是显示用数据字段。真实应用需要明确单位、采样时间、数据来源和错误状态；例如 network_mbps 应注明是瞬时速率还是采样窗口平均值。</p><h2 id="s4">4｜构建事件树：导航与页面组件</h2><p>先创建所有长期存在的 Component，再用 Container 建立交互树。每个页面可以有自己的事件树；根容器负责导航焦点和页面选择。下面展示结构示意，完整应用可以把每页拆到独立文件。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>std::vector&lt;std::string&gt; pages = {
+    &quot;Dashboard&quot;, &quot;Processes&quot;, &quot;Settings&quot;
+};
+int selected_page = 0;
+
+auto navigation = Menu(&amp;pages, &amp;selected_page);
+auto dashboard_controls = Container::Vertical({/* cards/buttons */});
+auto process_controls = Container::Vertical({/* table navigation */});
+auto settings_controls = Container::Vertical({/* toggles/sliders */});
+
+auto page_stack = Container::Tab({
+    dashboard_controls,
+    process_controls,
+    settings_controls
+}, &amp;selected_page);
+
+auto event_root = Container::Vertical({
+    navigation,
+    page_stack
+});</code></pre></div><p>真实项目中需要处理 navigation 与 selected_page 的同步：可以把 Menu 与 Tab 共用选中索引，也可以通过按钮/回调更新同一个状态。若页面控件数量会动态变化，要考虑重建子树后的焦点恢复。</p><h2 id="s5">5｜构建视觉树：卡片、表格与布局</h2><p>Renderer 根据 Model 当前快照返回布局。对于仪表盘页面，可以用 flexbox 自动换行卡片；对于进程列表，使用 Table；对于设置页面，渲染 Toggle、Slider、Checkbox 等控件。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto resource_card = [](const std::string&amp; name, int value, Color c) {
+    const float ratio = value / 100.0f;
+    return vbox({
+        text(name) | bold,
+        gauge(ratio) | color(c),
+        text(std::to_string(value) + &quot;%&quot;)
+    }) | borderRounded | size(WIDTH, EQUAL, 24);
+};
+
+auto dashboard_view = Renderer([&amp;] {
+    return vbox({
+        text(&quot;SYSTEM OVERVIEW&quot;) | bold | color(Color::Cyan),
+        flexbox({
+            resource_card(&quot;CPU&quot;, snapshot.cpu_percent, Color::Green),
+            resource_card(&quot;Memory&quot;, snapshot.memory_percent, Color::Cyan),
+            resource_card(&quot;Disk&quot;, snapshot.disk_percent, Color::Yellow)
+        }, FlexboxConfig()
+             .Set(FlexboxConfig::Direction::Row)
+             .Set(FlexboxConfig::Wrap::Wrap)
+             .SetGap(2, 1))
+    });
+});</code></pre></div><p>注意 ratio 需要保证在 0 到 1 之间；若 snapshot 数据来自外部系统，应先校验范围。卡片工厂函数只创建 Element，不持有 Component 状态，因此适合用来减少视觉重复。</p><h2 id="s6">6｜模拟数据与刷新机制</h2><p>先用一个可控模拟源验证整个 UI。模拟数据应当有固定范围并可重复；测试 UI 时不需要依赖真实硬件状态。后台线程通过 App::Post 更新 Snapshot，UI 线程负责读。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>std::atomic&lt;bool&gt; running{true};
+std::thread worker([&amp;] {
+    int step = 0;
+    while (running) {
+        MonitorSnapshot next;
+        next.cpu_percent = (step * 7) % 101;
+        next.memory_percent = 35 + (step * 3) % 60;
+        next.disk_percent = 40;
+        next.network_mbps = (step * 5) % 80;
+
+        app.Post([&amp;, next] {
+            snapshot = next;
+        });
+        app.RequestAnimationFrame();
+
+        ++step;
+        std::this_thread::sleep_for(
+            std::chrono::milliseconds(settings.refresh_interval_ms)
+        );
+    }
+});
+
+app.Loop(ui);
+running = false;
+worker.join();</code></pre></div><p>完整实现还需处理 Refresh interval 被主线程修改时的同步方式。示例把设置变量捕获进 worker，只适合在确认线程安全后使用；更稳妥的方式是用 atomic 值、任务消息或由主线程把最新间隔传入 worker。真实后台任务必须支持取消、错误回报和 join。</p><h2 id="s7">7｜构建、验收与可扩展方向</h2><h3>建议目录</h3><div class="diagram">FTXUI-Monitor/
+ ├── CMakeLists.txt
+ ├── include/monitor/model.hpp
+ ├── src/main.cpp
+ ├── src/ui/navigation.cpp
+ ├── src/ui/dashboard.cpp
+ ├── src/ui/processes.cpp
+ ├── src/ui/settings.cpp
+ ├── src/services/system_probe.cpp
+ ├── src/services/refresh_worker.cpp
+ └── tests/model_tests.cpp</div><h3>验收清单</h3><ul><li>启动、退出时终端状态能正常恢复。</li><li>Tab 焦点顺序合理，Input 不会被全局快捷键抢字符。</li><li>窄窗口不会让主要控件完全不可用。</li><li>数据更新从后台线程经 App.Post 回到主线程。</li><li>列表排序不破坏选中索引和焦点。</li><li>所有比例数据在绘制前经过范围校验。</li><li>模拟数据清楚标注，不声称是真实硬件读数。</li><li>错误状态、无权限、采集失败和数据缺失都有明确提示。</li></ul><h3>后续扩展</h3><p>可增加真实系统采集、进程筛选、排序、详细信息窗口、历史曲线、主题切换、日志面板、配置保存、导出 CSV、多个刷新源和性能测试。每个功能都应先定义 Model 数据，再决定 Component 交互和 Renderer 显示方式。</p><h2 id="s8">8｜最终项目练习与官方资料</h2><div class="exercise"><h3>结课项目任务</h3><ol><li>完成模拟监控台的 Dashboard、Processes、Settings 三页。</li><li>把 Model、Services、Component、Renderer 分层。</li><li>用 Container::Tab 管理页面，Menu 管理导航。</li><li>Dashboard 至少显示四张资源卡片和一张历史图。</li><li>Processes 使用 Table，并支持选中、排序或过滤。</li><li>Settings 使用 Slider、Toggle、Checkbox。</li><li>添加 Modal 确认和 Window 详情窗口。</li><li>后台刷新使用 Post + RequestAnimationFrame，退出时正确 join。</li><li>为数据范围校验、排序和格式化编写纯 C++ 测试。</li></ol></div><h3>官方资料与延伸阅读</h3><ul class="source-list"><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/" target="_blank" rel="noreferrer">FTXUI v7.0.3 官方文档</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/guide/component" target="_blank" rel="noreferrer">Component Module</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/guide/dom" target="_blank" rel="noreferrer">DOM Module</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/guide/cookbook" target="_blank" rel="noreferrer">Cookbook：后台任务与动态列表</a></li><li><a href="https://github.com/ArthurSonzogni/FTXUI/tree/v7.0.3/examples" target="_blank" rel="noreferrer">官方示例源码</a></li></ul><div class="footer-nav"><a href="17_工程化架构测试与排错.html">← 上一课：第十七课：工程化、架构、测试与排错</a><a href="index.html">返回课程首页 →</a></div></article></main></div><footer class="site-footer">FTXUI 学习资料 · 版本基准 v7.0.3 · 内容为教学整理，请以本地安装版本与官方 API 文档为准。</footer><button class="backtop" type="button" aria-label="回到顶部">↑</button><script>
+(function(){
+ const bar=document.querySelector('.progressline');
+ function update(){if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?(d.scrollTop/max*100):0)+'%';}
+ window.addEventListener('scroll',update,{passive:true});update();
+ document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+   const code=btn.closest('.code-wrap').querySelector('code'); const text=code.innerText;
+   try{await navigator.clipboard.writeText(text);btn.textContent='已复制';}
+   catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='已复制';}
+   setTimeout(()=>btn.textContent='复制代码',1300);
+ }));
+ const back=document.querySelector('.backtop');if(back)back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script></body></html>

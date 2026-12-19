@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>第三课：样式系统与主题设计 | FTXUI 从零学习</title><meta name="description" content="学习颜色、RGB、背景、渐变、文字修饰、边框和设计令牌。"><style>
+:root{--bg:#eef3f2;--paper:#fff;--ink:#172c31;--muted:#617579;--line:#dce6e3;--teal:#087f76;--teal2:#20a99b;--mint:#e8f7f3;--blue:#eaf2fb;--gold:#fff5dd;--rose:#fff0f2;--code:#102329;--code-ink:#d9eeee;--shadow:0 18px 48px rgba(17,53,56,.08);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.82 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.topbar{position:sticky;top:0;z-index:20;background:rgba(16,35,41,.97);color:#e9f7f4;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}.top-inner{max-width:1480px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.08em}.brand small{display:block;color:#9fc5bf;font-size:10px;letter-spacing:.16em;font-weight:650}.top-links{display:flex;gap:12px;flex-wrap:wrap}.top-links a{color:#c7e6e0;font-size:13px}.shell{max-width:1480px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}.sidebar{position:sticky;top:78px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 98px);overflow:auto}.side-label{font-size:11px;font-weight:850;letter-spacing:.14em;color:#829492;margin:4px 0 12px}.side-nav{display:grid;gap:3px}.side-nav a{display:block;padding:7px 10px;border-radius:9px;color:#4c6264;font-size:13px;line-height:1.5}.side-nav a:hover{background:var(--mint);color:var(--teal);text-decoration:none}.side-nav a.sub{padding-left:22px;font-size:12px;color:#718487}.main{min-width:0}.hero{background:linear-gradient(125deg,#102d34,#164f50 58%,#237f79);color:#effaf7;border-radius:24px;padding:34px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"FTXUI";position:absolute;right:24px;bottom:-34px;font-size:120px;line-height:1;font-weight:900;letter-spacing:-.08em;color:rgba(255,255,255,.045);pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#9fd6cc;font-weight:800}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:10px 0 12px;letter-spacing:-.03em}.hero p{max-width:850px;color:#d5ebe6;margin:0}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 10px;font-size:12px;color:#e0f2ee}.content{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px 40px;margin-top:22px;box-shadow:var(--shadow)}h2{font-size:25px;line-height:1.35;margin:42px 0 14px;padding-top:8px;letter-spacing:-.02em}h2:first-child{margin-top:0}h3{font-size:19px;margin:28px 0 10px;line-height:1.45}h4{font-size:16px;margin:22px 0 8px}p{margin:10px 0 15px}ul,ol{padding-left:24px}li{margin:6px 0}strong{color:#173b3c}.lead{font-size:17px;color:#38575a}.muted{color:var(--muted)}.small{font-size:13px}.callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;background:#f5fbf9;margin:18px 0}.callout.warn{border-left-color:#d79b2d;background:#fffaf0}.callout.info{border-left-color:#528bc8;background:#f4f8fd}.callout.danger{border-left-color:#d36a71;background:#fff6f6}.callout strong{display:block;margin-bottom:4px}.diagram{white-space:pre;overflow:auto;background:#102329;color:#d9eeee;border-radius:13px;padding:18px 20px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:14px 0 20px}.code-wrap{position:relative;margin:16px 0 20px;background:var(--code);border-radius:14px;overflow:hidden;border:1px solid #25454a}.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#18353b;border-bottom:1px solid #2a4a4f;color:#9fc5bf;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.copy{border:1px solid #54757a;border-radius:7px;background:transparent;color:#d8eeea;padding:4px 9px;font-size:12px;cursor:pointer}.copy:hover{background:#28545a}.code-wrap pre{margin:0;padding:17px 19px;overflow:auto;color:var(--code-ink);font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Cascadia Code",monospace;tab-size:4}.code-wrap code{font:inherit;white-space:pre}.inline{background:#eaf3f1;color:#155b56;padding:2px 5px;border-radius:5px;font: .92em ui-monospace,monospace}table{border-collapse:collapse;width:100%;margin:15px 0 22px;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#f0f7f5;color:#25484a;font-weight:800}tr:nth-child(even) td{background:#fbfdfc}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.card h3,.card h4{margin-top:0}.card.tint{background:#f4faf8}.card.blue{background:#f4f8fd}.card.gold{background:#fffaf0}.card p:last-child{margin-bottom:0}.tag{display:inline-block;background:#e7f4f1;color:#17665f;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-right:5px}.steps{counter-reset:step;display:grid;gap:10px;margin:16px 0}.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}.step:before{counter-increment:step;content:counter(step);width:30px;height:30px;border-radius:50%;background:#e4f3ef;color:#087f76;font-weight:900;display:grid;place-items:center}.step p{margin:2px 0}.toc-note{padding:13px 15px;background:#f4f8fd;border-radius:11px;font-size:13px;color:#526b7d}.exercise{border:1px solid #d8e9e4;background:#f4faf8;border-radius:15px;padding:18px 20px;margin:20px 0}.exercise h3{margin:0 0 10px}.checklist{list-style:none;padding:0}.checklist li{padding-left:27px;position:relative}.checklist li:before{content:"□";position:absolute;left:0;color:var(--teal);font-size:18px;line-height:1.35}.details{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}.details summary{cursor:pointer;padding:12px 15px;background:#f7faf9;font-weight:750}.details .inside{padding:14px 17px}.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.swatch{border-radius:9px;min-height:48px;display:flex;align-items:end;padding:6px;color:white;font-size:11px;font-weight:750;text-shadow:0 1px 2px #0008}.progress-demo{height:12px;background:#e8eeec;border-radius:99px;overflow:hidden}.progress-demo span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2387d5,#9b7de6,#dc72a7)}.footer-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.footer-nav a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#f8fbfa;font-size:13px;font-weight:700}.source-list li{margin:8px 0;overflow-wrap:anywhere}.backtop{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:42px;height:42px;background:#143a3f;color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow)}.progressline{position:fixed;left:0;top:0;height:3px;background:#48c5ac;z-index:30;width:0}footer.site-footer{max-width:1480px;margin:0 auto;padding:0 22px 32px;color:#708184;font-size:12px}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:27px 26px}.hero{padding:28px}.hero:after{font-size:80px}}@media(max-width:620px){.top-inner{padding:10px 14px;align-items:flex-start;flex-direction:column}.top-links{gap:10px}.shell{margin:16px auto;padding:0 12px;gap:14px}.content{padding:22px 17px}.hero{padding:24px 20px}.two{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}table{display:block;overflow-x:auto;white-space:normal}.side-nav{grid-template-columns:1fr 1fr}.diagram{font-size:11px;padding:14px}.footer-nav{flex-direction:column}.hero:after{font-size:64px;right:12px}}
+@media print{body{background:#fff}.topbar,.sidebar,.backtop,.copy,.progressline{display:none!important}.shell{display:block;max-width:none;margin:0;padding:0}.hero,.content{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.content{padding:18px}.code-wrap{break-inside:avoid}.code-wrap pre{white-space:pre-wrap}.footer-nav{display:none}}
+
+.zero-start{margin:0 0 34px;padding:26px 28px;border:1px solid #d7e7e2;border-radius:18px;background:linear-gradient(180deg,#fbfefd,#f6faf9)}
+.zero-kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:#148477;margin-bottom:8px}
+.zero-start>h2{margin:4px 0 14px;padding:0;font-size:27px}.zero-start h3{margin-top:28px}.zero-start p{max-width:980px}
+.lesson-figure{margin:17px 0 24px;border:1px solid #dce8e4;border-radius:17px;padding:12px;background:#fff;box-shadow:0 8px 22px rgba(24,63,62,.05);overflow:hidden}
+.figure-top{display:flex;justify-content:space-between;gap:8px;padding:2px 5px 10px;color:#66817f;font-size:11px;font-weight:800;letter-spacing:.08em}
+.lesson-svg{display:block;width:100%;height:auto;border-radius:12px}.lesson-figure figcaption{padding:10px 6px 2px;color:#637777;font-size:12px;line-height:1.6}
+.line-explain{padding-left:24px}.line-explain li{padding:5px 0}.line-explain strong{color:#116e63}
+.mistake-list li{padding:5px 0}.beginner-bottom{margin-top:18px;padding:15px 17px;border-radius:12px;background:#eaf6f2;color:#315c55;font-size:14px}
+.zero-start table{font-size:13px}.zero-start th{white-space:normal}
+@media(max-width:620px){.zero-start{padding:19px 15px}.zero-start>h2{font-size:22px}.figure-top{font-size:10px}}
+@media print{.lesson-figure{break-inside:avoid;box-shadow:none}.zero-start{break-inside:auto}}
+</style></head>
+<body><div class="progressline"></div><header class="topbar"><div class="top-inner"><div class="brand">FTXUI 从零学习<small>CPP TERMINAL UI · COURSE 03 / 04</small></div><nav class="top-links"><a href="index.html">课程首页</a><a href="01_认识FTXUI与基础渲染.html">第一课</a><a href="02_FTXUI布局系统.html">第二课</a><a href="03_FTXUI样式系统与主题设计.html">第三课</a><a href="04_FTXUI_Component交互系统.html">第四课</a></nav></div></header>
+<div class="shell"><aside class="sidebar"><div class="side-label">本课目录 · CONTENTS</div><nav class="side-nav"><a href="#zero-start">从零基础开始：本课导读与图解</a><a href="#s1">课程目标</a><a href="#s2">1. 装饰器与管道运算符</a><a href="#s3">2. 颜色系统：16 色、256 色与 RGB</a><a href="#s4">3. 前景色与背景色</a><a href="#s5">4. LinearGradient 渐变</a><a href="#s6">5. 文字样式</a><a href="#s7">6. 边框与分隔线</a><a href="#s8">7. 主题令牌：把颜色变成设计系统</a><a href="#s9">8. 综合实战：Style Lab</a><a href="#s10">本课练习与验收</a></nav><div class="toc-note" style="margin-top:15px">学习环境：C++17 · CMake · GCC · FTXUI 7.0.3。代码块右上角可以复制。</div></aside>
+<main class="main"><section class="hero"><div class="eyebrow">LESSON 03 · VISUAL SYSTEM</div><h1>第三课：样式系统与主题设计</h1><p>学习颜色、RGB、背景、渐变、文字修饰、边框和设计令牌。</p><div class="hero-meta"><span class="pill">FTXUI 7.0.3</span><span class="pill">C++17</span><span class="pill">逐步讲解</span><span class="pill">含练习与排错</span></div></section>
+<article class="content"><section class="zero-start" id="zero-start">
+<div class="zero-kicker">BEGINNER PATH · 从零开始的详细导读</div>
+<h2>先别急着背 API：先理解本课要解决什么问题</h2>
+<p class="lead">让界面不只是“能显示”，而是具备可读性、状态层级和一致的视觉识别。</p>
+<div class="two">
+  <div class="card tint"><h3>用一个生活比喻理解</h3><p>把样式系统想成给整套软件制定制服：主色、辅助色、警告色和背景色都有固定职责，不能每个控件临时挑一个颜色。</p></div>
+  <div class="card blue"><h3>需要哪些基础？</h3><p>理解 Element 和装饰器链。需要知道 RGB 三个通道各自表示红、绿、蓝，范围通常为 0—255。</p></div>
+</div>
+<div class="callout info"><strong>零基础阅读方法</strong>先读术语表，再看效果图，接着沿着工作流程读代码。不要只记函数名称；每次看到一个 API，都问自己：它接收什么、修改什么、返回什么、什么时候执行？</div>
+<h3>1. 本课关键词：先把术语说清楚</h3>
+<p>下表中的词会在本课反复出现。先理解中文含义，再回到后面的代码中找出它出现的位置。C++/FTXUI 中同一个词可能有严格的类型含义，因此不要只靠日常语言猜测。</p>
+<table><thead><tr><th style="width:22%">术语</th><th>准确含义</th></tr></thead><tbody><tr><th>前景色</th><td>文字或绘制字符本身的颜色，常用 color(...) 设置。</td></tr><tr><th>背景色</th><td>字符单元格后面的底色，常用 bgcolor(...) 设置。</td></tr><tr><th>RGB 真彩色</th><td>由红、绿、蓝三个通道组合颜色，例如 Color::RGB(40, 160, 220)。</td></tr><tr><th>调色板色</th><td>终端提供的预设颜色编号；不同终端或主题可能呈现出不同的实际色值。</td></tr><tr><th>渐变</th><td>颜色沿指定方向从一个色值逐渐过渡到另一个色值。</td></tr><tr><th>设计令牌</th><td>用有意义的名字保存颜色，例如 PRIMARY、SUCCESS、DANGER，避免散落硬编码。</td></tr></tbody></table>
+<h3>2. 一张图看懂本课的工作流程</h3>
+<p>阅读箭头时，从左向右理解：每一步都依赖上一步产生的信息。某些课程的最后一步是绘制，另一些课程的最后一步是事件消费或状态更新；不要把所有 API 都理解成“显示界面”。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 01</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 250" role="img" aria-label="本课工作流程" xmlns="http://www.w3.org/2000/svg"><title>本课工作流程</title><desc>从输入/状态到可见结果的完整路径</desc><defs><linearGradient id="flowbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff8f5"/><stop offset="1" stop-color="#f4f7fc"/></linearGradient></defs><rect x="1" y="1" width="998" height="248" rx="20" fill="url(#flowbg)" stroke="#dce8e4"/><text x="28" y="38" font-size="20" font-weight="800" fill="#17383b">本课工作流程</text><text x="28" y="62" font-size="11" letter-spacing="1.4" fill="#64807f">从输入/状态到可见结果的完整路径</text><rect x="24.0" y="94" width="176.0" height="112" rx="13" fill="#e7f4f1" stroke="#9acfc2"/><circle cx="46.0" cy="116" r="12" fill="#173e42"/><text x="46.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">1</text><text x="112.0" y="142" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">定义颜色角色</text><path d="M 203.0 150.0 L 214.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 208.0 145.0 L 214.0 150.0 L 208.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="218.0" y="94" width="176.0" height="112" rx="13" fill="#eaf2fb" stroke="#aac5e5"/><circle cx="240.0" cy="116" r="12" fill="#173e42"/><text x="240.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">2</text><text x="306.0" y="142" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">为角色选择色值</text><path d="M 397.0 150.0 L 408.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 402.0 145.0 L 408.0 150.0 L 402.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="412.0" y="94" width="176.0" height="112" rx="13" fill="#fff4df" stroke="#e5c987"/><circle cx="434.0" cy="116" r="12" fill="#173e42"/><text x="434.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">3</text><text x="500.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">把令牌用于 Ele</text><text x="500.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">ment</text><path d="M 591.0 150.0 L 602.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 596.0 145.0 L 602.0 150.0 L 596.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="606.0" y="94" width="176.0" height="112" rx="13" fill="#f7ecf4" stroke="#d8b4d0"/><circle cx="628.0" cy="116" r="12" fill="#173e42"/><text x="628.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">4</text><text x="694.0" y="142" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">叠加文字与边框样式</text><path d="M 785.0 150.0 L 796.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 790.0 145.0 L 796.0 150.0 L 790.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="800.0" y="94" width="176.0" height="112" rx="13" fill="#eaf5eb" stroke="#a9d0ae"/><circle cx="822.0" cy="116" r="12" fill="#173e42"/><text x="822.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">5</text><text x="888.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">在目标终端检查颜色</text><text x="888.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">效果</text></svg><figcaption>流程图：把本课的关键操作按实际发生顺序连起来。</figcaption></figure>
+<h3>3. 先看效果图：最终界面大概是什么样</h3>
+<p>图中的终端窗口是教学示意图，使用 SVG 精确绘制了面板结构、标签和数值，便于观察布局关系。它不是从 FTXUI 程序截取的真实运行截图；实际字符边框、字体宽度、颜色和尺寸要以你本机运行结果为准。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 02</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 390" role="img" aria-label="Style Lab：主题令牌与颜色层级" xmlns="http://www.w3.org/2000/svg"><title>Style Lab：主题令牌与颜色层级</title><desc>COLOR SYSTEM · FOREGROUND / BACKGROUND / GRADIENT。教学示意图，不是实际程序截屏。</desc><defs><linearGradient id="termhead" x1="0" x2="1"><stop stop-color="#15323a"/><stop offset="1" stop-color="#205b5a"/></linearGradient></defs><rect x="1" y="1" width="998" height="388" rx="20" fill="#0e2028" stroke="#31545a"/><path d="M20 1 H980 Q999 1 999 20 V60 H1 V20 Q1 1 20 1" fill="url(#termhead)"/><circle cx="28" cy="30" r="6" fill="#ed7778"/><circle cx="49" cy="30" r="6" fill="#e7bd58"/><circle cx="70" cy="30" r="6" fill="#5fc49b"/><text x="95" y="35" fill="#e2f4ef" font-size="15" font-weight="800">Style Lab：主题令牌与颜色层级</text><text x="965" y="35" fill="#9fc6bf" font-size="10" text-anchor="end" letter-spacing="1.1">COLOR SYSTEM · FOREGROUND / BACKGROUND / GRADIENT</text><text x="34" y="91" fill="#81b9b0" font-size="11" letter-spacing="1.5">TERMINAL PREVIEW / EDUCATIONAL MOCKUP</text><rect x="28.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">PRIMARY</text><text x="46.0" y="176" fill="#eff8f5" font-size="20" font-weight="800">#35A6E8</text><text x="46.0" y="201" fill="#92aaa9" font-size="11">主要强调</text><rect x="508.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="526.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">SUCCESS</text><text x="526.0" y="176" fill="#eff8f5" font-size="20" font-weight="800">#2DBB86</text><text x="526.0" y="201" fill="#92aaa9" font-size="11">成功状态</text><rect x="28.0" y="240.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="265" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">WARNING</text><text x="46.0" y="304" fill="#eff8f5" font-size="20" font-weight="800">#E4B34D</text><text x="46.0" y="329" fill="#92aaa9" font-size="11">警告状态</text><rect x="508.0" y="240.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="526.0" y="265" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">DANGER</text><text x="526.0" y="304" fill="#eff8f5" font-size="20" font-weight="800">#DD6574</text><text x="526.0" y="329" fill="#92aaa9" font-size="11">错误状态</text><text x="34" y="374" fill="#668b8a" font-size="10">图中数值和界面仅用于解释概念；真实输出以本机终端和程序运行为准。</text></svg><figcaption>效果示意：用于先建立“运行后会看到什么”的直观印象。不是实际运行截图。</figcaption></figure>
+<h3>4. 容易混淆的两种理解</h3>
+<p>初学者最容易把“看起来相似”的 API 当成同一种功能。左侧展示常见误区，右侧给出准确的判断方式。遇到问题时，先判断自己要解决的是布局、绘制、事件、状态还是线程问题，再选择对应 API。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 03</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 270" role="img" aria-label="常见误解与正确理解" xmlns="http://www.w3.org/2000/svg"><title>常见误解与正确理解</title><desc>左侧为常见误区，右侧为更可靠的处理方式。</desc><rect x="1" y="1" width="998" height="268" rx="20" fill="#f5f8f7" stroke="#dce8e4"/><text x="28" y="38" fill="#17383b" font-size="19" font-weight="800">常见误解与正确理解</text><rect x="26" y="58" width="454" height="184" rx="14" fill="#fff2f1" stroke="#e7b8b4"/><rect x="520" y="58" width="454" height="184" rx="14" fill="#edf8f3" stroke="#a9d6c4"/><text x="48" y="88" fill="#a84f52" font-size="14" font-weight="800">✕ 在每个控件里直接写不同 RGB</text><text x="542" y="88" fill="#167b63" font-size="14" font-weight="800">✓ 先定义语义颜色令牌，再在控件里引用</text><text x="48" y="125" dy="0" fill="#674c4d" font-size="13">颜色值散落在代码中，换主题时必须逐个查找，也容易把警告和成功颜色用反。</text><text x="542" y="125" dy="0" fill="#3e6258" font-size="13">PRIMARY、SUCCESS、WARNING、DANGER 表达用途，修改主题时只</text><text x="542" y="125" dy="25" fill="#3e6258" font-size="13">改集中定义处。</text><path d="M 486 150 H 514" stroke="#7b9992" stroke-width="2"/><path d="M 506 144 L 514 150 L 506 156" stroke="#7b9992" stroke-width="2" fill="none"/></svg><figcaption>对照图：把错误心智模型替换成更准确的模型。</figcaption></figure>
+<h3>5. 本课 API 对照：每个函数负责什么</h3>
+<p>API 名字只是入口，真正需要理解的是参数和副作用。下面把最常用的 API 按职责解释。参数的生命周期、指针/引用是否需要长期有效、返回值是否表示“已经处理”，都要结合具体函数看。</p>
+<table><thead><tr><th style="width:34%">API / 写法</th><th>作用与阅读重点</th></tr></thead><tbody><tr><th><code>color(Color)</code></th><td>为 Element 设置前景颜色。</td></tr><tr><th><code>bgcolor(Color)</code></th><td>为 Element 设置背景颜色；背景区域受元素尺寸影响。</td></tr><tr><th><code>Color::RGB(r,g,b)</code></th><td>构造 RGB 颜色，通道值在 0—255 范围。</td></tr><tr><th><code>Color::HSV(h,s,v)</code></th><td>通过色相、饱和度、明度构造颜色；应按 API 的数值约定传值。</td></tr><tr><th><code>LinearGradient(...)</code></th><td>构造线性渐变描述，再交给 color 或 bgcolor 使用。</td></tr><tr><th><code>borderStyled(style, color)</code></th><td>设置指定样式和颜色的边框。</td></tr></tbody></table>
+<h3>5.5 C++ 语法小词典：别被符号吓住</h3>
+<p>FTXUI 是 C++ 库，所以你看到的代码同时包含 C++ 语法和 FTXUI API。API 是库提供的名字；<code class="inline">auto</code>、<code class="inline">&amp;</code>、<code class="inline">[&amp;]</code>、<code class="inline">-&gt;</code> 则是 C++ 语言语法。先分清这两类，遇到编译错误时才知道应该查 FTXUI 文档还是 C++ 语法。</p>
+<table><thead><tr><th style="width:28%">C++ 写法</th><th>从零解释</th></tr></thead><tbody><tr><th><code>auto x = ...;</code></th><td>让编译器根据右侧表达式推导 x 的类型。auto 不是动态类型；变量创建后类型仍然固定。</td></tr><tr><th><code>[&amp;](...) { ... }</code></th><td>这是 Lambda 表达式。方括号是捕获列表；[&amp;] 表示按引用捕获外部变量，变量必须在回调使用期间仍然存活。</td></tr><tr><th><code>{ ... } / ( ... )</code></th><td>花括号可能用于函数体或列表初始化；圆括号用于函数调用或参数分组。必须结合所在语句判断。</td></tr></tbody></table>
+<div class="callout info"><strong>一个特别容易误会的符号：&amp;</strong><code class="inline">Input(&amp;username)</code> 里的 <code class="inline">&amp;username</code> 是把已有变量交给控件绑定；<code class="inline">[&amp;]</code> 则是 Lambda 捕获列表，表示回调可以按引用访问外部变量。外观都有 &amp;，但语法位置不同，作用也不同。</div>
+<h3>6. 从一小段代码开始逐行读懂</h3>
+<p>下面不是要求你一次记住全部语法。先把代码看成一组明确步骤：声明数据、创建对象、组合结构、调用操作。C++ 的花括号、圆括号、指针、引用和 lambda 都有自己的语法含义；不要根据外观猜测。</p>
+<div class="code-wrap"><div class="code-head"><span>cpp · 本课微型示例</span><button class="copy" type="button">复制代码</button></div><pre><code>namespace Theme {
+    const Color PRIMARY = Color::RGB(45, 150, 220);
+    const Color SUCCESS = Color::RGB(45, 185, 130);
+    const Color WARNING = Color::RGB(225, 170, 55);
+}
+
+auto status = text(&quot;CONNECTED&quot;)
+    | color(Color::White)
+    | bgcolor(Theme::SUCCESS)
+    | bold;</code></pre></div>
+<ol class="line-explain"><li><strong>第 1 步：</strong>namespace Theme 把相关主题常量放到同一个命名空间，避免散落在 main() 中。</li><li><strong>第 2 步：</strong>const 表示该颜色定义后不再修改。</li><li><strong>第 3 步：</strong>Color::RGB(45, 150, 220) 的三个数字依次代表红、绿、蓝通道。</li><li><strong>第 4 步：</strong>color(Color::White) 设置前景，bgcolor(Theme::SUCCESS) 设置底色。</li><li><strong>第 5 步：</strong>bold 只改变文字样式，不会改变控件交互。</li></ol>
+<div class="callout warn"><strong>初学者检查点</strong>如果这段代码编译失败，不要一次修改多个地方。先检查头文件是否包含、变量是否已声明、参数类型是否匹配、括号是否成对，再看 FTXUI API 是否与 7.0.3 版本一致。</div>
+<h3>7. 本课常见错误：先理解原因，再记修复方式</h3>
+<ul class="mistake-list"><li>前景色和背景色混淆：文字颜色用 color，底色用 bgcolor。</li><li>背景不铺满面板：bgcolor 作用于 Element 实际区域，可通过 size/flex 扩展占用区域。</li><li>把终端显示的颜色当成精确像素色：终端主题、颜色深度和字体都会影响结果。</li><li>没有语义令牌：相同含义在不同页面用不同颜色，降低一致性。</li></ul>
+<div class="beginner-bottom"><strong>建议学习顺序：</strong>先运行本课已有的最小示例 → 改一个参数观察变化 → 再读完整示例 → 最后完成课后练习。每次只改一个变量，观察因果关系，学习速度反而更快。</div>
+</section><h2 id="s1">课程目标｜让界面形成统一的视觉语言</h2><p class="lead">第三课学习颜色、背景、渐变、文字修饰、边框和主题令牌。目标不是把所有元素涂成彩色，而是建立稳定的视觉层次：主要信息突出，辅助信息退后，状态颜色有明确含义，所有面板遵循统一主题。</p><div class="two"><div class="card tint"><h3>视觉层次</h3><p>标题、正文、注释、状态提示和选中项需要不同的强调程度。样式应服务于信息层级。</p></div><div class="card blue"><h3>主题一致性</h3><p>把颜色集中定义成 Token，避免每个组件随手写 RGB 数字。改主题时只需改一处。</p></div></div><p>本课所有样式以 FTXUI 7.0.3 DOM API 为准。终端的实际颜色表现还会受到终端模拟器、调色板、字体和颜色能力影响。</p>
+<h2 id="s2">1｜装饰器与管道运算符</h2><p>装饰器（Decorator）是一个用于改变 Element 显示方式的函数对象。FTXUI 使用 C++ 的 <code class="inline">operator|</code> 让装饰器可以像管道一样依次应用到元素上。这样既能把文字结构与样式分开，也能让样式组合得更清楚。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto plain = text(&quot;FTXUI&quot;);
+auto bold_text = text(&quot;FTXUI&quot;) | bold;
+auto colored_text = text(&quot;FTXUI&quot;) | bold | color(Color::Cyan);</code></pre></div><p>管道表达式可以理解为从左向右包装：先得到 Element，再应用 bold，再应用 color。某些装饰器改变文本属性，某些改变背景或边框，某些则改变布局要求。虽然可以连续组合，但不是任意调换都完全等价；遇到背景覆盖、尺寸、边框等组合时，应运行示例观察最终结果。</p><p>也可以把装饰器写成函数调用形式，例如 <code class="inline">bold(text("Hello"))</code>。初学时建议使用管道写法，因为它更容易读出样式链。</p>
+<h2 id="s3">2｜颜色系统：16 色、256 色与 RGB</h2><p>终端颜色和网页 CSS 颜色不同。终端通过控制序列表达颜色，而终端模拟器再决定如何显示。FTXUI 的 Color 类型可以表达传统 16 色调色板、256 色调色板和 24-bit RGB 真彩色。若终端不支持某种颜色能力，最终可能被降级或近似显示。</p><h3>2.1 预定义 16 色</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto error = text(&quot;ERROR&quot;) | color(Color::Red);
+auto success = text(&quot;SUCCESS&quot;) | color(Color::Green);
+auto info = text(&quot;INFO&quot;) | color(Color::Cyan);
+auto warning = text(&quot;WARNING&quot;) | color(Color::Yellow);</code></pre></div><p>16 色通常是最容易兼容的基础颜色。FTXUI 提供诸如 Black、Red、Green、Yellow、Blue、Magenta、Cyan、White，以及较亮版本。使用它们可以先构建状态语义：红色表示错误，绿色表示成功，黄色表示需要注意，青色用于信息与强调。</p><h3>2.2 256 色调色板</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto accent = text(&quot;ACCENT&quot;) | color(Color::Pink1);
+auto link = text(&quot;LINK&quot;) | color(Color::DodgerBlue1);
+auto highlight = text(&quot;HIGHLIGHT&quot;) | color(Color::SpringGreen1);</code></pre></div><p>256 色扩展了可用色彩范围，适合给 Dashboard 做更细致的配色。请注意颜色名称必须使用 FTXUI 版本中存在的枚举项；拼写不正确会导致编译错误。</p><h3>2.3 RGB 真彩色</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>const Color PRIMARY = Color::RGB(60, 170, 245);
+const Color SURFACE = Color::RGB(32, 40, 55);
+const Color SUCCESS = Color::RGB(65, 210, 145);
+
+auto title = text(&quot;CONTROL CENTER&quot;) | color(PRIMARY);</code></pre></div><p><code class="inline">Color::RGB(r, g, b)</code> 的三个通道范围都是 0 到 255。RGB 适合把设计稿中的色值转成代码。可以把它们先声明为常量，再在多个组件中复用。</p><h3>2.4 HSV：按色相调整</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto hue_color = Color::HSV(180, 220, 240);</code></pre></div><p>HSV 将颜色拆成色相、饱和度和明度，适合需要围绕同一个色相生成不同视觉变化的场景。初学者可以先掌握 RGB；只有当你需要按“同色相改变亮度或饱和度”组织调色时，再使用 HSV。</p><div class="swatches"><div class="swatch" style="background:#3c93e8">PRIMARY</div><div class="swatch" style="background:#9b7de6">SECONDARY</div><div class="swatch" style="background:#41d297">SUCCESS</div><div class="swatch" style="background:#efc05a">WARNING</div><div class="swatch" style="background:#e85d71">DANGER</div></div>
+<h2 id="s4">3｜前景色与背景色</h2><p>前景色影响文字或绘制字符本身；背景色影响 Element 绘制区域的底色。FTXUI 用 <code class="inline">color()</code> 设置前景色，用 <code class="inline">bgcolor()</code> 设置背景色。两者可以组合使用。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto foreground = text(&quot;FOREGROUND&quot;)
+    | color(Color::Cyan);
+
+auto background = text(&quot;BACKGROUND&quot;)
+    | bgcolor(Color::Blue);
+
+auto combined = text(&quot;WHITE ON BLUE&quot;)
+    | color(Color::White)
+    | bgcolor(Color::Blue)
+    | bold;</code></pre></div><p>初学时容易以为 bgcolor 会自动填满父容器整行。实际背景通常只作用于当前 Element 绘制的区域；如果需要整行背景，需要让该 Element 在布局中获得足够的宽度，例如配合 <code class="inline">xflex</code>、<code class="inline">flex</code> 或明确的 <code class="inline">size()</code> 约束。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto status = text(&quot;CONNECTED&quot;)
+    | color(Color::White)
+    | bgcolor(Color::RGB(20, 115, 85))
+    | size(WIDTH, EQUAL, 24);</code></pre></div><p>对状态标签来说，较窄的背景块可能更合适；对整行选中条来说，则要让元素占据整行的宽度。</p>
+<h2 id="s5">4｜LinearGradient：线性渐变</h2><p>渐变可以让颜色沿一个方向逐渐变化。它不是“把两个颜色名放进 color() 就会自动渐变”的魔法，而是一个描述角度和颜色停止点（Stop）的 LinearGradient 对象。FTXUI 支持快捷构造方式，也支持完整配置多个颜色节点。</p><h3>4.1 两色渐变</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto gradient = LinearGradient(
+    Color::DodgerBlue1,
+    Color::DeepPink1
+);
+
+auto title = text(&quot;FTXUI STYLE LAB&quot;)
+    | bold
+    | color(gradient);</code></pre></div><h3>4.2 指定角度与多个颜色节点</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto gradient = LinearGradient()
+    .Angle(45)
+    .Stop(Color::DodgerBlue1, 0.0)
+    .Stop(Color::MediumPurple1, 0.5)
+    .Stop(Color::DeepPink1, 1.0);
+
+auto title = text(&quot;GRADIENT TITLE&quot;)
+    | color(gradient);</code></pre></div><p><code class="inline">Angle()</code> 设置渐变方向；<code class="inline">Stop(color, position)</code> 添加一个颜色节点。位置通常从 0.0 到 1.0：0.0 是起点，1.0 是终点，中间数值决定颜色过渡点。节点越多，越能控制渐变中段的色彩。</p><h3>4.3 渐变背景</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto banner = text(&quot;FUTURE TERMINAL&quot;)
+    | color(Color::White)
+    | bgcolor(gradient)
+    | size(WIDTH, EQUAL, 48);</code></pre></div><p>渐变背景必须有足够的绘制宽度才能看出过渡。如果文字只有五六个字符，渐变采样区域很短，视觉效果可能不明显。可以给横幅设置宽度，或让它在 hbox 中使用 xflex。</p><div class="callout info"><strong>角度和显示方向</strong>角度是渐变配置的一部分，具体视觉方向受坐标系定义影响。不要只凭“90 度一定是从左到右”去猜；建议用长横幅实际运行，确认方向是否符合设计意图。</div>
+<h2 id="s6">5｜文字样式：强调、弱化与修饰</h2><p>文字样式要表达信息层次，而不只是装饰。标题通常加粗；次要说明可以 dim；错误信息使用醒目颜色；代码或提示可以选择不同字体修饰。过多的闪烁、反色和下划线会让终端界面难以阅读，所以应该有节制地使用。</p><table><thead><tr><th>装饰器</th><th>作用</th><th>建议用途</th></tr></thead><tbody><tr><td>bold</td><td>加粗</td><td>标题、重要数字、当前状态</td></tr><tr><td>dim</td><td>弱化显示</td><td>说明、帮助文本、未激活内容</td></tr><tr><td>italic</td><td>斜体</td><td>引用或辅助强调；效果依赖终端</td></tr><tr><td>underlined</td><td>下划线</td><td>链接或需要额外标记的文字</td></tr><tr><td>underlinedDouble</td><td>双下划线</td><td>少量强调，不宜滥用</td></tr><tr><td>inverted</td><td>反转前景和背景</td><td>选中项、临时高亮</td></tr><tr><td>strikethrough</td><td>删除线</td><td>已取消或无效内容</td></tr><tr><td>blink</td><td>闪烁</td><td>谨慎使用，部分终端效果不一致</td></tr></tbody></table><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto heading = text(&quot;SYSTEM STATUS&quot;) | bold | color(Color::Cyan);
+auto secondary = text(&quot;Last updated 2 minutes ago&quot;) | dim;
+auto warning = text(&quot;CONFIGURATION REQUIRED&quot;)
+    | bold | color(Color::Yellow);
+auto selected = text(&quot;Selected item&quot;) | inverted;
+auto removed = text(&quot;Deprecated&quot;) | strikethrough;</code></pre></div><p>如果文字同时需要加粗和着色，可以使用装饰器链。样式组合的最终输出仍取决于终端对属性的支持，尤其是斜体、闪烁等终端属性。</p>
+<h2 id="s7">6｜边框样式与分隔线</h2><p>边框用于包围某个 Element，分隔线用于在相邻内容之间提供视觉间隔。FTXUI 提供不同字符风格的边框和分隔线，也可以给边框、分隔线指定颜色。</p><h3>6.1 常用边框</h3><table><thead><tr><th>API</th><th>视觉特征</th><th>建议用途</th></tr></thead><tbody><tr><td>border</td><td>普通边框</td><td>一般内容面板</td></tr><tr><td>borderLight</td><td>轻量线条</td><td>弱化区块</td></tr><tr><td>borderHeavy</td><td>粗线条</td><td>重点面板或主区域</td></tr><tr><td>borderDouble</td><td>双线条</td><td>重要对话框或外框</td></tr><tr><td>borderRounded</td><td>圆角字符</td><td>现代卡片和提示框</td></tr><tr><td>borderDashed</td><td>虚线</td><td>辅助或临时区域</td></tr><tr><td>borderEmpty</td><td>不绘制可见边框但保留边框空间</td><td>需要对齐的无框区域</td></tr></tbody></table><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto panel = vbox({
+    text(&quot;CPU MONITOR&quot;) | bold,
+    separator(),
+    text(&quot;Usage: 45%&quot;)
+}) | borderRounded;
+
+auto important = text(&quot;CRITICAL&quot;) | borderDouble;
+
+auto dashed = text(&quot;OPTIONAL&quot;) | borderDashed;</code></pre></div><h3>6.2 自定义边框颜色</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto panel = vbox({
+    text(&quot;NETWORK&quot;) | bold,
+    separator(),
+    text(&quot;Connected&quot;)
+}) | borderStyled(ROUNDED, Color::Cyan);</code></pre></div><p><code class="inline">borderStyled(style, color)</code> 的第一个参数是边框样式，第二个参数是颜色。也可以只传颜色或只传样式。边框颜色只影响边框字符，不会自动把整个面板背景改色。</p><h3>6.3 分隔线</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto section = vbox({
+    text(&quot;HEADER&quot;) | bold,
+    separatorHeavy() | color(Color::Cyan),
+    text(&quot;MAIN CONTENT&quot;),
+    separatorDashed(),
+    text(&quot;FOOTER&quot;) | dim
+});</code></pre></div><p>分隔线在 vbox 中一般表现为水平线，在 hbox 中一般表现为竖向分隔。需要强调区块时可以用 separatorHeavy 或 separatorDouble；普通内容之间使用 separator 就足够了。</p>
+<h2 id="s8">7｜主题令牌：把颜色变成设计系统</h2><p>当页面只有一个标题时，颜色可以直接写在代码里；当程序有十几个页面、很多卡片和状态提示时，分散写 RGB 数字就会变成维护负担。解决方法是先定义一组语义化颜色常量，称为设计令牌（Design Tokens）。</p><p>令牌的名字不应该只表示它是什么颜色，而应该表示它在界面中承担什么角色。例如 <code class="inline">SUCCESS</code> 是成功状态色，<code class="inline">TEXT_MUTED</code> 是次要文字色。这样未来调整配色，不必查找每一个 RGB 数字。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>namespace Theme {
+    const Color PRIMARY = Color::RGB(60, 170, 245);
+    const Color SECONDARY = Color::RGB(155, 125, 230);
+    const Color SUCCESS = Color::RGB(65, 210, 145);
+    const Color WARNING = Color::RGB(245, 190, 75);
+    const Color DANGER = Color::RGB(240, 90, 105);
+    const Color BACKGROUND = Color::RGB(20, 25, 35);
+    const Color SURFACE = Color::RGB(32, 40, 55);
+    const Color TEXT_PRIMARY = Color::RGB(230, 235, 245);
+    const Color TEXT_MUTED = Color::RGB(140, 155, 175);
+    const Color BORDER = Color::RGB(65, 85, 100);
+}</code></pre></div><p>建议把主题令牌按用途分组：品牌主色、辅助色、状态色、背景层、文字层和边框色。主色不应该承担所有角色；例如危险操作与成功状态不应只用不同亮度的蓝色表示。</p><table><thead><tr><th>令牌</th><th>含义</th><th>使用位置</th></tr></thead><tbody><tr><td>PRIMARY</td><td>主强调色</td><td>标题重点、当前选中项、主要按钮</td></tr><tr><td>SECONDARY</td><td>辅助强调色</td><td>次级图表或辅助标签</td></tr><tr><td>SUCCESS</td><td>成功状态</td><td>连接成功、操作完成</td></tr><tr><td>WARNING</td><td>警告状态</td><td>配置提醒、接近阈值</td></tr><tr><td>DANGER</td><td>错误状态</td><td>错误、失败、危险操作提示</td></tr><tr><td>BACKGROUND</td><td>页面背景</td><td>根页面或大面积底色</td></tr><tr><td>SURFACE</td><td>卡片表面</td><td>面板、卡片、输入区域</td></tr><tr><td>TEXT_PRIMARY</td><td>主要文字</td><td>标题与正文</td></tr><tr><td>TEXT_MUTED</td><td>次要文字</td><td>说明、帮助与时间</td></tr><tr><td>BORDER</td><td>边框色</td><td>面板和分隔区域</td></tr></tbody></table>
+<h2 id="s9">8｜综合实战：Style Lab</h2><p>下面制作一个样式实验室：左侧展示文字样式，右侧展示颜色和背景，底部展示边框与分隔线。重点是复用 Theme 令牌和渐变对象，而不是在每一行都重新创建颜色。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>#include &lt;ftxui/ftxui.hpp&gt;
+using namespace ftxui;
+
+namespace Theme {
+    const Color PRIMARY = Color::RGB(60, 170, 245);
+    const Color SECONDARY = Color::RGB(155, 125, 230);
+    const Color SUCCESS = Color::RGB(65, 210, 145);
+    const Color WARNING = Color::RGB(245, 190, 75);
+    const Color SURFACE = Color::RGB(32, 40, 55);
+    const Color TEXT = Color::RGB(230, 235, 245);
+}
+
+int main() {
+    auto gradient = LinearGradient()
+        .Angle(0)
+        .Stop(Color::DodgerBlue1, 0.0)
+        .Stop(Color::MediumPurple1, 0.5)
+        .Stop(Color::DeepPink1, 1.0);
+
+    auto typography = vbox({
+        text(&quot;TYPOGRAPHY&quot;) | bold | color(Theme::PRIMARY),
+        separator(),
+        text(&quot;Normal text&quot;),
+        text(&quot;Bold text&quot;) | bold,
+        text(&quot;Dim text&quot;) | dim,
+        text(&quot;Italic text&quot;) | italic,
+        text(&quot;Underlined text&quot;) | underlined,
+        text(&quot;Inverted text&quot;) | inverted
+    }) | borderStyled(ROUNDED, Theme::PRIMARY);
+
+    auto colors = vbox({
+        text(&quot;COLOR &amp; BACKGROUND&quot;) | bold | color(Theme::SECONDARY),
+        separator(),
+        text(&quot;RGB foreground&quot;) | color(Color::RGB(50, 220, 190)),
+        text(&quot;Solid background&quot;) | color(Color::White)
+            | bgcolor(Theme::SURFACE),
+        text(&quot;Gradient text&quot;) | color(gradient),
+        text(&quot;Gradient background&quot;) | color(Color::White)
+            | bgcolor(gradient) | size(WIDTH, EQUAL, 30)
+    }) | borderStyled(ROUNDED, Theme::SECONDARY);
+
+    auto borders = vbox({
+        text(&quot;BORDER SYSTEM&quot;) | bold | color(Theme::SUCCESS),
+        separatorHeavy() | color(Theme::SUCCESS),
+        text(&quot;NORMAL&quot;) | border,
+        text(&quot;DOUBLE&quot;) | borderDouble,
+        text(&quot;ROUNDED&quot;) | borderRounded,
+        text(&quot;DASHED&quot;) | borderDashed
+    }) | borderStyled(ROUNDED, Theme::SUCCESS);
+
+    auto page = vbox({
+        text(&quot;FTXUI STYLE LAB&quot;) | bold | center | color(gradient),
+        separatorHeavy() | color(Theme::PRIMARY),
+        hbox({ typography | flex, colors | flex }),
+        borders,
+        text(&quot;DESIGN TOKEN DEMO&quot;) | dim | center
+    }) | border;
+
+    auto screen = Screen::Create(
+        Dimension::Full(), Dimension::Fit(page)
+    );
+    Render(screen, page);
+    screen.Print();
+    return 0;
+}</code></pre></div><p>运行时若发现两个面板太宽，可以调小内容或减少固定宽度；若渐变背景显示不明显，增加该 Element 的宽度；若颜色看起来与设计值不一样，先确认终端是否启用真彩色。样式问题要区分“代码参数没生效”和“终端能力降级”两种情况。</p>
+<h2 id="s10">本课练习与验收</h2><div class="exercise"><h3>练习：自己定义一套终端主题</h3><ol><li>创建至少 8 个 Theme 颜色令牌，覆盖主色、辅助色、成功、警告、危险、背景、正文和弱化文字。</li><li>用 RGB 定义主色和背景色。</li><li>创建至少三个 Stop 的线性渐变，分别用于标题前景和横幅背景。</li><li>展示 bold、dim、italic、underlined、inverted 和 strikethrough 等文字样式。</li><li>展示普通、双线、圆角和虚线边框，并为至少两个边框设置颜色。</li><li>使用 separatorHeavy 与 separatorDashed 区分页面区块。</li></ol></div><h3>常见错误</h3><ul><li>把 RGB 颜色当成所有终端都必然显示一致。真彩色支持由终端模拟器决定。</li><li>把 bgcolor 当成自动铺满父容器。背景只绘制在 Element 实际获得的区域内。</li><li>给所有文字都加粗、上色、下划线，导致缺少信息层次。</li><li>每个地方直接写 RGB 常量，导致同一语义出现不同颜色。</li><li>把渐变角度理解为网页 CSS 的任意坐标结果，未运行验证方向。</li></ul><h3>官方资料</h3><ul class="source-list"><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/api/class/color" target="_blank" rel="noreferrer">Color API · Palette16、Palette256、RGB、HSV</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/api/class/lineargradient" target="_blank" rel="noreferrer">LinearGradient API · Angle 与 Stop</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/api/dom" target="_blank" rel="noreferrer">DOM API · 文字、颜色、边框与分隔线</a></li></ul><nav class="footer-nav"><a href="02_FTXUI布局系统.html">← 第二课：FTXUI 布局系统</a><a href="04_FTXUI_Component交互系统.html">第四课：Component 交互系统 →</a></nav></article></main></div><footer class="site-footer">FTXUI 学习笔记 · 示例以 FTXUI v7.0.3 官方 API 为基准；请在本地按实际编译结果验证。网页本身不依赖 CDN，可离线阅读。</footer><button class="backtop" aria-label="返回顶部">↑</button><script>
+(function(){
+ const bar=document.querySelector('.progressline');
+ function update(){if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?(d.scrollTop/max*100):0)+'%';}
+ window.addEventListener('scroll',update,{passive:true});update();
+ document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+   const code=btn.closest('.code-wrap').querySelector('code'); const text=code.innerText;
+   try{await navigator.clipboard.writeText(text);btn.textContent='已复制';}
+   catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='已复制';}
+   setTimeout(()=>btn.textContent='复制代码',1300);
+ }));
+ const back=document.querySelector('.backtop');if(back)back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script></body></html>

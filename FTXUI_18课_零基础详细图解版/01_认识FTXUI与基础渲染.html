@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>第一课：认识 FTXUI 与基础渲染 | FTXUI 从零学习</title><meta name="description" content="理解终端 UI 的三层结构，配置 CMake 工程，创建第一个静态界面。"><style>
+:root{--bg:#eef3f2;--paper:#fff;--ink:#172c31;--muted:#617579;--line:#dce6e3;--teal:#087f76;--teal2:#20a99b;--mint:#e8f7f3;--blue:#eaf2fb;--gold:#fff5dd;--rose:#fff0f2;--code:#102329;--code-ink:#d9eeee;--shadow:0 18px 48px rgba(17,53,56,.08);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.82 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.topbar{position:sticky;top:0;z-index:20;background:rgba(16,35,41,.97);color:#e9f7f4;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}.top-inner{max-width:1480px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.08em}.brand small{display:block;color:#9fc5bf;font-size:10px;letter-spacing:.16em;font-weight:650}.top-links{display:flex;gap:12px;flex-wrap:wrap}.top-links a{color:#c7e6e0;font-size:13px}.shell{max-width:1480px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}.sidebar{position:sticky;top:78px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 98px);overflow:auto}.side-label{font-size:11px;font-weight:850;letter-spacing:.14em;color:#829492;margin:4px 0 12px}.side-nav{display:grid;gap:3px}.side-nav a{display:block;padding:7px 10px;border-radius:9px;color:#4c6264;font-size:13px;line-height:1.5}.side-nav a:hover{background:var(--mint);color:var(--teal);text-decoration:none}.side-nav a.sub{padding-left:22px;font-size:12px;color:#718487}.main{min-width:0}.hero{background:linear-gradient(125deg,#102d34,#164f50 58%,#237f79);color:#effaf7;border-radius:24px;padding:34px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"FTXUI";position:absolute;right:24px;bottom:-34px;font-size:120px;line-height:1;font-weight:900;letter-spacing:-.08em;color:rgba(255,255,255,.045);pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#9fd6cc;font-weight:800}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:10px 0 12px;letter-spacing:-.03em}.hero p{max-width:850px;color:#d5ebe6;margin:0}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 10px;font-size:12px;color:#e0f2ee}.content{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px 40px;margin-top:22px;box-shadow:var(--shadow)}h2{font-size:25px;line-height:1.35;margin:42px 0 14px;padding-top:8px;letter-spacing:-.02em}h2:first-child{margin-top:0}h3{font-size:19px;margin:28px 0 10px;line-height:1.45}h4{font-size:16px;margin:22px 0 8px}p{margin:10px 0 15px}ul,ol{padding-left:24px}li{margin:6px 0}strong{color:#173b3c}.lead{font-size:17px;color:#38575a}.muted{color:var(--muted)}.small{font-size:13px}.callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;background:#f5fbf9;margin:18px 0}.callout.warn{border-left-color:#d79b2d;background:#fffaf0}.callout.info{border-left-color:#528bc8;background:#f4f8fd}.callout.danger{border-left-color:#d36a71;background:#fff6f6}.callout strong{display:block;margin-bottom:4px}.diagram{white-space:pre;overflow:auto;background:#102329;color:#d9eeee;border-radius:13px;padding:18px 20px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:14px 0 20px}.code-wrap{position:relative;margin:16px 0 20px;background:var(--code);border-radius:14px;overflow:hidden;border:1px solid #25454a}.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#18353b;border-bottom:1px solid #2a4a4f;color:#9fc5bf;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.copy{border:1px solid #54757a;border-radius:7px;background:transparent;color:#d8eeea;padding:4px 9px;font-size:12px;cursor:pointer}.copy:hover{background:#28545a}.code-wrap pre{margin:0;padding:17px 19px;overflow:auto;color:var(--code-ink);font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Cascadia Code",monospace;tab-size:4}.code-wrap code{font:inherit;white-space:pre}.inline{background:#eaf3f1;color:#155b56;padding:2px 5px;border-radius:5px;font: .92em ui-monospace,monospace}table{border-collapse:collapse;width:100%;margin:15px 0 22px;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#f0f7f5;color:#25484a;font-weight:800}tr:nth-child(even) td{background:#fbfdfc}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.card h3,.card h4{margin-top:0}.card.tint{background:#f4faf8}.card.blue{background:#f4f8fd}.card.gold{background:#fffaf0}.card p:last-child{margin-bottom:0}.tag{display:inline-block;background:#e7f4f1;color:#17665f;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-right:5px}.steps{counter-reset:step;display:grid;gap:10px;margin:16px 0}.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}.step:before{counter-increment:step;content:counter(step);width:30px;height:30px;border-radius:50%;background:#e4f3ef;color:#087f76;font-weight:900;display:grid;place-items:center}.step p{margin:2px 0}.toc-note{padding:13px 15px;background:#f4f8fd;border-radius:11px;font-size:13px;color:#526b7d}.exercise{border:1px solid #d8e9e4;background:#f4faf8;border-radius:15px;padding:18px 20px;margin:20px 0}.exercise h3{margin:0 0 10px}.checklist{list-style:none;padding:0}.checklist li{padding-left:27px;position:relative}.checklist li:before{content:"□";position:absolute;left:0;color:var(--teal);font-size:18px;line-height:1.35}.details{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}.details summary{cursor:pointer;padding:12px 15px;background:#f7faf9;font-weight:750}.details .inside{padding:14px 17px}.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.swatch{border-radius:9px;min-height:48px;display:flex;align-items:end;padding:6px;color:white;font-size:11px;font-weight:750;text-shadow:0 1px 2px #0008}.progress-demo{height:12px;background:#e8eeec;border-radius:99px;overflow:hidden}.progress-demo span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2387d5,#9b7de6,#dc72a7)}.footer-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.footer-nav a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#f8fbfa;font-size:13px;font-weight:700}.source-list li{margin:8px 0;overflow-wrap:anywhere}.backtop{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:42px;height:42px;background:#143a3f;color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow)}.progressline{position:fixed;left:0;top:0;height:3px;background:#48c5ac;z-index:30;width:0}footer.site-footer{max-width:1480px;margin:0 auto;padding:0 22px 32px;color:#708184;font-size:12px}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:27px 26px}.hero{padding:28px}.hero:after{font-size:80px}}@media(max-width:620px){.top-inner{padding:10px 14px;align-items:flex-start;flex-direction:column}.top-links{gap:10px}.shell{margin:16px auto;padding:0 12px;gap:14px}.content{padding:22px 17px}.hero{padding:24px 20px}.two{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}table{display:block;overflow-x:auto;white-space:normal}.side-nav{grid-template-columns:1fr 1fr}.diagram{font-size:11px;padding:14px}.footer-nav{flex-direction:column}.hero:after{font-size:64px;right:12px}}
+@media print{body{background:#fff}.topbar,.sidebar,.backtop,.copy,.progressline{display:none!important}.shell{display:block;max-width:none;margin:0;padding:0}.hero,.content{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.content{padding:18px}.code-wrap{break-inside:avoid}.code-wrap pre{white-space:pre-wrap}.footer-nav{display:none}}
+
+.zero-start{margin:0 0 34px;padding:26px 28px;border:1px solid #d7e7e2;border-radius:18px;background:linear-gradient(180deg,#fbfefd,#f6faf9)}
+.zero-kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:#148477;margin-bottom:8px}
+.zero-start>h2{margin:4px 0 14px;padding:0;font-size:27px}.zero-start h3{margin-top:28px}.zero-start p{max-width:980px}
+.lesson-figure{margin:17px 0 24px;border:1px solid #dce8e4;border-radius:17px;padding:12px;background:#fff;box-shadow:0 8px 22px rgba(24,63,62,.05);overflow:hidden}
+.figure-top{display:flex;justify-content:space-between;gap:8px;padding:2px 5px 10px;color:#66817f;font-size:11px;font-weight:800;letter-spacing:.08em}
+.lesson-svg{display:block;width:100%;height:auto;border-radius:12px}.lesson-figure figcaption{padding:10px 6px 2px;color:#637777;font-size:12px;line-height:1.6}
+.line-explain{padding-left:24px}.line-explain li{padding:5px 0}.line-explain strong{color:#116e63}
+.mistake-list li{padding:5px 0}.beginner-bottom{margin-top:18px;padding:15px 17px;border-radius:12px;background:#eaf6f2;color:#315c55;font-size:14px}
+.zero-start table{font-size:13px}.zero-start th{white-space:normal}
+@media(max-width:620px){.zero-start{padding:19px 15px}.zero-start>h2{font-size:22px}.figure-top{font-size:10px}}
+@media print{.lesson-figure{break-inside:avoid;box-shadow:none}.zero-start{break-inside:auto}}
+</style></head>
+<body><div class="progressline"></div><header class="topbar"><div class="top-inner"><div class="brand">FTXUI 从零学习<small>CPP TERMINAL UI · COURSE 01 / 04</small></div><nav class="top-links"><a href="index.html">课程首页</a><a href="01_认识FTXUI与基础渲染.html">第一课</a><a href="02_FTXUI布局系统.html">第二课</a><a href="03_FTXUI样式系统与主题设计.html">第三课</a><a href="04_FTXUI_Component交互系统.html">第四课</a></nav></div></header>
+<div class="shell"><aside class="sidebar"><div class="side-label">本课目录 · CONTENTS</div><nav class="side-nav"><a href="#zero-start">从零基础开始：本课导读与图解</a><a href="#s1">课程目标</a><a href="#s2">1. FTXUI 是什么</a><a href="#s3">2. 准备开发环境</a><a href="#s4">3. 第一个 FTXUI 程序</a><a href="#s5">4. 最常用的基础 Element</a><a href="#s6">5. Screen、Render 与 Print</a><a href="#s7">6. 常见问题与排错</a><a href="#s8">本课练习与验收</a></nav><div class="toc-note" style="margin-top:15px">学习环境：C++17 · CMake · GCC · FTXUI 7.0.3。代码块右上角可以复制。</div></aside>
+<main class="main"><section class="hero"><div class="eyebrow">LESSON 01 · FOUNDATION</div><h1>第一课：认识 FTXUI 与基础渲染</h1><p>理解终端 UI 的三层结构，配置 CMake 工程，创建第一个静态界面。</p><div class="hero-meta"><span class="pill">FTXUI 7.0.3</span><span class="pill">C++17</span><span class="pill">逐步讲解</span><span class="pill">含练习与排错</span></div></section>
+<article class="content"><section class="zero-start" id="zero-start">
+<div class="zero-kicker">BEGINNER PATH · 从零开始的详细导读</div>
+<h2>先别急着背 API：先理解本课要解决什么问题</h2>
+<p class="lead">把“向命令行打印几行字”升级成“先描述界面，再由 FTXUI 计算布局并绘制到终端”。</p>
+<div class="two">
+  <div class="card tint"><h3>用一个生活比喻理解</h3><p>把 FTXUI 想成一套小型排版印刷流程：Element 是排版稿，Screen 是字符画布，Render 是把稿件排到画布上，Print 是把画布内容写进终端。</p></div>
+  <div class="card blue"><h3>需要哪些基础？</h3><p>只需要认识 C++ 程序的入口 main()、字符串、函数调用和 return。暂时不需要类、继承或指针。</p></div>
+</div>
+<div class="callout info"><strong>零基础阅读方法</strong>先读术语表，再看效果图，接着沿着工作流程读代码。不要只记函数名称；每次看到一个 API，都问自己：它接收什么、修改什么、返回什么、什么时候执行？</div>
+<h3>1. 本课关键词：先把术语说清楚</h3>
+<p>下表中的词会在本课反复出现。先理解中文含义，再回到后面的代码中找出它出现的位置。C++/FTXUI 中同一个词可能有严格的类型含义，因此不要只靠日常语言猜测。</p>
+<table><thead><tr><th style="width:22%">术语</th><th>准确含义</th></tr></thead><tbody><tr><th>终端 TTY</th><td>接收键盘输入、显示字符和颜色的文本界面。它不是普通网页，也不是位图画布。</td></tr><tr><th>Element</th><td>一个界面描述对象，例如文字、边框、进度条或布局组合。它描述“要画什么”，本身不直接打印。</td></tr><tr><th>DOM</th><td>由 Element 组合出的界面树。父节点控制子节点怎样排列。</td></tr><tr><th>Screen</th><td>用于保存最终字符单元格的矩形缓冲区。</td></tr><tr><th>Render</th><td>把 Element 树交给布局和绘制流程，生成 Screen 内容。</td></tr><tr><th>Print</th><td>把 Screen 中的内容输出到终端。</td></tr></tbody></table>
+<h3>2. 一张图看懂本课的工作流程</h3>
+<p>阅读箭头时，从左向右理解：每一步都依赖上一步产生的信息。某些课程的最后一步是绘制，另一些课程的最后一步是事件消费或状态更新；不要把所有 API 都理解成“显示界面”。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 01</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 250" role="img" aria-label="本课工作流程" xmlns="http://www.w3.org/2000/svg"><title>本课工作流程</title><desc>从输入/状态到可见结果的完整路径</desc><defs><linearGradient id="flowbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff8f5"/><stop offset="1" stop-color="#f4f7fc"/></linearGradient></defs><rect x="1" y="1" width="998" height="248" rx="20" fill="url(#flowbg)" stroke="#dce8e4"/><text x="28" y="38" font-size="20" font-weight="800" fill="#17383b">本课工作流程</text><text x="28" y="62" font-size="11" letter-spacing="1.4" fill="#64807f">从输入/状态到可见结果的完整路径</text><rect x="24.0" y="94" width="176.0" height="112" rx="13" fill="#e7f4f1" stroke="#9acfc2"/><circle cx="46.0" cy="116" r="12" fill="#173e42"/><text x="46.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">1</text><text x="112.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">创建 Elemen</text><text x="112.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">t</text><path d="M 203.0 150.0 L 214.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 208.0 145.0 L 214.0 150.0 L 208.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="218.0" y="94" width="176.0" height="112" rx="13" fill="#eaf2fb" stroke="#aac5e5"/><circle cx="240.0" cy="116" r="12" fill="#173e42"/><text x="240.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">2</text><text x="306.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">组合 DOM 布局</text><text x="306.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">树</text><path d="M 397.0 150.0 L 408.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 402.0 145.0 L 408.0 150.0 L 402.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="412.0" y="94" width="176.0" height="112" rx="13" fill="#fff4df" stroke="#e5c987"/><circle cx="434.0" cy="116" r="12" fill="#173e42"/><text x="434.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">3</text><text x="500.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">创建 Screen</text><text x="500.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40"> 缓冲区</text><path d="M 591.0 150.0 L 602.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 596.0 145.0 L 602.0 150.0 L 596.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="606.0" y="94" width="176.0" height="112" rx="13" fill="#f7ecf4" stroke="#d8b4d0"/><circle cx="628.0" cy="116" r="12" fill="#173e42"/><text x="628.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">4</text><text x="694.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Render 计算</text><text x="694.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">并绘制</text><path d="M 785.0 150.0 L 796.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 790.0 145.0 L 796.0 150.0 L 790.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="800.0" y="94" width="176.0" height="112" rx="13" fill="#eaf5eb" stroke="#a9d0ae"/><circle cx="822.0" cy="116" r="12" fill="#173e42"/><text x="822.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">5</text><text x="888.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Print 输出到</text><text x="888.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">终端</text></svg><figcaption>流程图：把本课的关键操作按实际发生顺序连起来。</figcaption></figure>
+<h3>3. 先看效果图：最终界面大概是什么样</h3>
+<p>图中的终端窗口是教学示意图，使用 SVG 精确绘制了面板结构、标签和数值，便于观察布局关系。它不是从 FTXUI 程序截取的真实运行截图；实际字符边框、字体宽度、颜色和尺寸要以你本机运行结果为准。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 02</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 390" role="img" aria-label="基础渲染：一份 Element 被排到终端 Screen" xmlns="http://www.w3.org/2000/svg"><title>基础渲染：一份 Element 被排到终端 Screen</title><desc>STATIC RENDER · TEXT / SEPARATOR / BORDER。教学示意图，不是实际程序截屏。</desc><defs><linearGradient id="termhead" x1="0" x2="1"><stop stop-color="#15323a"/><stop offset="1" stop-color="#205b5a"/></linearGradient></defs><rect x="1" y="1" width="998" height="388" rx="20" fill="#0e2028" stroke="#31545a"/><path d="M20 1 H980 Q999 1 999 20 V60 H1 V20 Q1 1 20 1" fill="url(#termhead)"/><circle cx="28" cy="30" r="6" fill="#ed7778"/><circle cx="49" cy="30" r="6" fill="#e7bd58"/><circle cx="70" cy="30" r="6" fill="#5fc49b"/><text x="95" y="35" fill="#e2f4ef" font-size="15" font-weight="800">基础渲染：一份 Element 被排到终端 Screen</text><text x="965" y="35" fill="#9fc6bf" font-size="10" text-anchor="end" letter-spacing="1.1">STATIC RENDER · TEXT / SEPARATOR / BORDER</text><text x="34" y="91" fill="#81b9b0" font-size="11" letter-spacing="1.5">TERMINAL PREVIEW / EDUCATIONAL MOCKUP</text><rect x="28.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">TITLE</text><text x="46.0" y="176" fill="#eff8f5" font-size="20" font-weight="800">FTXUI LEARNING</text><text x="46.0" y="201" fill="#92aaa9" font-size="11">标题文字</text><rect x="508.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="526.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">BODY</text><text x="526.0" y="176" fill="#eff8f5" font-size="20" font-weight="800">Hello, world!</text><text x="526.0" y="201" fill="#92aaa9" font-size="11">普通文字</text><rect x="28.0" y="240.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="265" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">LAYOUT</text><text x="46.0" y="304" fill="#eff8f5" font-size="20" font-weight="800">vbox + border</text><text x="46.0" y="329" fill="#92aaa9" font-size="11">垂直排列 + 边框</text><text x="34" y="374" fill="#668b8a" font-size="10">图中数值和界面仅用于解释概念；真实输出以本机终端和程序运行为准。</text></svg><figcaption>效果示意：用于先建立“运行后会看到什么”的直观印象。不是实际运行截图。</figcaption></figure>
+<h3>4. 容易混淆的两种理解</h3>
+<p>初学者最容易把“看起来相似”的 API 当成同一种功能。左侧展示常见误区，右侧给出准确的判断方式。遇到问题时，先判断自己要解决的是布局、绘制、事件、状态还是线程问题，再选择对应 API。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 03</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 270" role="img" aria-label="常见误解与正确理解" xmlns="http://www.w3.org/2000/svg"><title>常见误解与正确理解</title><desc>左侧为常见误区，右侧为更可靠的处理方式。</desc><rect x="1" y="1" width="998" height="268" rx="20" fill="#f5f8f7" stroke="#dce8e4"/><text x="28" y="38" fill="#17383b" font-size="19" font-weight="800">常见误解与正确理解</text><rect x="26" y="58" width="454" height="184" rx="14" fill="#fff2f1" stroke="#e7b8b4"/><rect x="520" y="58" width="454" height="184" rx="14" fill="#edf8f3" stroke="#a9d6c4"/><text x="48" y="88" fill="#a84f52" font-size="14" font-weight="800">✕ 把 text() 当成“已经显示”</text><text x="542" y="88" fill="#167b63" font-size="14" font-weight="800">✓ 把 Element、Screen 和输出阶段分开理解</text><text x="48" y="125" dy="0" fill="#674c4d" font-size="13">text() 只创建描述；还要 Render() 和 Print() 才能看见。</text><text x="542" y="125" dy="0" fill="#3e6258" font-size="13">先组合布局，再创建屏幕，最后按 Render → Print 顺序执行。</text><path d="M 486 150 H 514" stroke="#7b9992" stroke-width="2"/><path d="M 506 144 L 514 150 L 506 156" stroke="#7b9992" stroke-width="2" fill="none"/></svg><figcaption>对照图：把错误心智模型替换成更准确的模型。</figcaption></figure>
+<h3>5. 本课 API 对照：每个函数负责什么</h3>
+<p>API 名字只是入口，真正需要理解的是参数和副作用。下面把最常用的 API 按职责解释。参数的生命周期、指针/引用是否需要长期有效、返回值是否表示“已经处理”，都要结合具体函数看。</p>
+<table><thead><tr><th style="width:34%">API / 写法</th><th>作用与阅读重点</th></tr></thead><tbody><tr><th><code>text(value)</code></th><td>创建文字 Element。参数通常是 std::string 或可转换的文本。</td></tr><tr><th><code>hbox({...})</code></th><td>将子 Element 从左向右排列。</td></tr><tr><th><code>vbox({...})</code></th><td>将子 Element 从上向下排列。</td></tr><tr><th><code>Screen::Create(w,h)</code></th><td>创建指定尺寸策略的 Screen 缓冲区。</td></tr><tr><th><code>Render(screen, element)</code></th><td>将 Element 布局并绘制到 Screen。</td></tr><tr><th><code>screen.Print()</code></th><td>将 Screen 内容输出到终端。</td></tr></tbody></table>
+<h3>5.5 C++ 语法小词典：别被符号吓住</h3>
+<p>FTXUI 是 C++ 库，所以你看到的代码同时包含 C++ 语法和 FTXUI API。API 是库提供的名字；<code class="inline">auto</code>、<code class="inline">&amp;</code>、<code class="inline">[&amp;]</code>、<code class="inline">-&gt;</code> 则是 C++ 语言语法。先分清这两类，遇到编译错误时才知道应该查 FTXUI 文档还是 C++ 语法。</p>
+<table><thead><tr><th style="width:28%">C++ 写法</th><th>从零解释</th></tr></thead><tbody><tr><th><code>auto x = ...;</code></th><td>让编译器根据右侧表达式推导 x 的类型。auto 不是动态类型；变量创建后类型仍然固定。</td></tr><tr><th><code>std::string / std::vector</code></th><td>string 保存文本；vector 保存可增长的同类型元素序列。使用前分别包含 &lt;string&gt; / &lt;vector&gt;。</td></tr><tr><th><code>{ ... } / ( ... )</code></th><td>花括号可能用于函数体或列表初始化；圆括号用于函数调用或参数分组。必须结合所在语句判断。</td></tr></tbody></table>
+<div class="callout info"><strong>一个特别容易误会的符号：&amp;</strong><code class="inline">Input(&amp;username)</code> 里的 <code class="inline">&amp;username</code> 是把已有变量交给控件绑定；<code class="inline">[&amp;]</code> 则是 Lambda 捕获列表，表示回调可以按引用访问外部变量。外观都有 &amp;，但语法位置不同，作用也不同。</div>
+<h3>6. 从一小段代码开始逐行读懂</h3>
+<p>下面不是要求你一次记住全部语法。先把代码看成一组明确步骤：声明数据、创建对象、组合结构、调用操作。C++ 的花括号、圆括号、指针、引用和 lambda 都有自己的语法含义；不要根据外观猜测。</p>
+<div class="code-wrap"><div class="code-head"><span>cpp · 本课微型示例</span><button class="copy" type="button">复制代码</button></div><pre><code>auto document = vbox({
+    text(&quot;FTXUI Learning&quot;) | bold | center,
+    separator(),
+    text(&quot;Hello, world!&quot;)
+}) | border;
+
+auto screen = Screen::Create(
+    Dimension::Full(),
+    Dimension::Fit(document)
+);
+Render(screen, document);
+screen.Print();</code></pre></div>
+<ol class="line-explain"><li><strong>第 1 步：</strong>vbox({...})：把花括号内的多个子元素纵向堆叠。</li><li><strong>第 2 步：</strong>text(...)：创建一行文字元素；文字本身不会执行输出。</li><li><strong>第 3 步：</strong>| bold | center：使用装饰器改变显示样式或对齐方式。</li><li><strong>第 4 步：</strong>| border：给组合后的元素添加边框。</li><li><strong>第 5 步：</strong>Screen::Create(...)：建立用于本次绘制的屏幕缓冲区。</li><li><strong>第 6 步：</strong>Render(screen, document)：计算布局并把字符写入 screen。</li><li><strong>第 7 步：</strong>screen.Print()：把已经画好的字符缓冲区写到终端。</li></ol>
+<div class="callout warn"><strong>初学者检查点</strong>如果这段代码编译失败，不要一次修改多个地方。先检查头文件是否包含、变量是否已声明、参数类型是否匹配、括号是否成对，再看 FTXUI API 是否与 7.0.3 版本一致。</div>
+<h3>7. 本课常见错误：先理解原因，再记修复方式</h3>
+<ul class="mistake-list"><li>只调用 text()，却期待终端自动显示：Element 不是输出语句。</li><li>把 Screen 理解成窗口：Screen 是字符单元格缓冲区，不是 Windows 图形窗口。</li><li>把 Dimension::Full() 与 Dimension::Fit() 混为一谈：前者使用可用终端尺寸，后者根据内容需求计算尺寸。</li><li>忘记检查终端宽度：终端列数不足时，内容可能换行、裁切或布局变窄。</li></ul>
+<div class="beginner-bottom"><strong>建议学习顺序：</strong>先运行本课已有的最小示例 → 改一个参数观察变化 → 再读完整示例 → 最后完成课后练习。每次只改一个变量，观察因果关系，学习速度反而更快。</div>
+</section><h2 id="s1">课程目标｜先建立正确的整体认识</h2><p class="lead">第一课不急着做菜单或复杂界面。我们先理解 FTXUI 的三层结构，配置一个能够稳定编译的 CMake 项目，然后亲手完成第一个静态终端界面。</p><div class="two"><div class="card tint"><span class="tag">本课要会</span><h3>从源码到画面</h3><p>能解释头文件、Element、Screen、Render 和 Print 各自的作用，并能自己创建、编译和运行一个最小程序。</p></div><div class="card blue"><span class="tag">本课暂不深入</span><h3>交互功能</h3><p>这一课的示例只绘制一次画面。键盘事件、按钮回调和焦点管理属于 Component 课程，先不要把静态绘制误认为交互程序。</p></div></div><h3>学习完成后，你应该能回答</h3><ul><li>FTXUI 为什么不只是一个“输出彩色文字”的库？</li><li>Screen、DOM、Component 三个模块分别负责什么？</li><li>为什么 <code class="inline">vbox()</code> 可以把多个 Element 组合成一个界面？</li><li>为什么静态程序调用一次 <code class="inline">Render()</code> 和 <code class="inline">Print()</code> 就结束？</li></ul>
+<h2 id="s2">1｜FTXUI 是什么</h2><p>FTXUI 是一个用 C++ 构建终端用户界面的库。它让程序不必只输出一串顺序文本，而是可以在终端单元格组成的二维区域内绘制标题、边框、进度条、表格、菜单和交互控件。终端依然是字符终端，不是浏览器，也不是原生桌面窗口；FTXUI 的工作是把界面描述转换为终端能够显示的字符、颜色和控制序列。</p><p>可以先把一个终端屏幕想成由很多小格子组成的画布。每个格子可以包含字符、前景色和背景色。FTXUI 的布局系统决定字符放在哪些格子，样式系统决定它们如何着色，交互系统则负责把键盘和鼠标输入转换成状态变化。</p><div class="two"><div class="card"><h3>Screen：显示层</h3><p>Screen 表示一块终端绘制区域。静态程序会创建 Screen，再把 Element 渲染到这个区域，最后将结果写到终端。</p><code class="inline">ftxui/screen</code></div><div class="card"><h3>DOM：描述层</h3><p>DOM 中的 Element 描述文字、段落、布局、边框、颜色等。它是界面的结构说明，而不是已经显示在终端上的像素。</p><code class="inline">ftxui/dom</code></div><div class="card"><h3>Component：交互层</h3><p>Component 建立在 DOM 与 Screen 之上，负责按钮、输入框、菜单、焦点、事件和主循环。第四课会详细学习。</p><code class="inline">ftxui/component</code></div><div class="card"><h3>Umbrella Header：统一入口</h3><p><code class="inline">ftxui/ftxui.hpp</code> 是统一头文件，适合初学时快速开始。正式项目也可以按模块包含更具体的头文件。</p></div></div><p>这三个模块是层层建立的：Screen 提供终端绘制基础，DOM 在其上描述静态布局，Component 再把 DOM 组织成可交互应用。理解这个依赖关系，后面学习事件树与视觉树时就不会混淆。</p>
+<h2 id="s3">2｜准备开发环境</h2><p>下面沿用你的 Windows + MSYS2 UCRT64 + GCC + CMake 环境。核心工具分别承担不同任务：GCC 编译 C++，CMake 描述项目如何构建，Ninja（可选）负责执行构建步骤，FTXUI 提供界面 API。建议把 FTXUI 固定在 <strong>v7.0.3</strong>，这样教程里的 API 版本一致，避免开发时混入其他版本的接口差异。</p><h3>2.1 检查工具</h3><p>在 MSYS2 UCRT64 终端执行以下命令。若某条命令没有输出版本号，先解决该工具的安装或 PATH 配置，再继续创建项目。</p><div class="code-wrap"><div class="code-head"><span>bash · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>g++ --version
+cmake --version
+ninja --version</code></pre></div><h3>2.2 创建项目目录</h3><p>建议把学习项目单独放在一个目录，源码、构建产物和配置文件不要混在一起。<code class="inline">build/</code> 是 CMake 生成的构建目录，通常可以删除并重新生成；真正需要维护的是 <code class="inline">src/main.cpp</code> 和 <code class="inline">CMakeLists.txt</code>。</p><div class="diagram">FTXUI-Learning/
+├── CMakeLists.txt
+├── src/
+│   └── main.cpp
+└── build/              ← CMake 自动生成</div><h3>2.3 配置 CMakeLists.txt</h3><p>使用 FetchContent 时，CMake 会在配置阶段获取指定版本的 FTXUI 源码，并将它作为当前工程的依赖。<code class="inline">GIT_TAG v7.0.3</code> 是版本锁定点：不要随意删除或改成 <code class="inline">main</code>，否则 API 可能跟课程不一致。</p><div class="code-wrap"><div class="code-head"><span>cmake · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>cmake_minimum_required(VERSION 3.20)
+
+project(FTXUI_Learning
+    VERSION 1.0.0
+    LANGUAGES CXX
+)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+include(FetchContent)
+
+FetchContent_Declare(
+    ftxui
+    GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
+    GIT_TAG v7.0.3
+)
+
+FetchContent_MakeAvailable(ftxui)
+
+add_executable(ftxui-learning
+    src/main.cpp
+)
+
+target_link_libraries(ftxui-learning
+    PRIVATE ftxui::ftxui
+)</code></pre></div><p>逐项理解：<code class="inline">cmake_minimum_required</code> 声明项目所需的 CMake 最低版本；<code class="inline">project</code> 定义工程名和语言；三个 CXX 设置把标准固定为 C++17；<code class="inline">FetchContent_Declare</code> 声明依赖来源与版本；<code class="inline">FetchContent_MakeAvailable</code> 获取并配置依赖；最后将可执行程序链接到 <code class="inline">ftxui::ftxui</code>。</p><h3>2.4 配置、编译、运行</h3><div class="code-wrap"><div class="code-head"><span>bash · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>cmake -S . -B build -G Ninja
+cmake --build build
+./build/ftxui-learning.exe</code></pre></div><div class="callout warn"><strong>首次构建需要注意</strong>FetchContent 需要网络访问 Git 仓库。若首次配置失败，检查网络、代理和 Git 是否可用。依赖下载成功后，后续构建通常不需要每次重新下载。</div>
+<h2 id="s4">3｜第一个 FTXUI 程序</h2><p>先创建一个由三行内容组成的面板：标题、分隔线和正文。它只使用 Element 和 Screen，不需要 Component，也没有键盘监听。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>#include &lt;ftxui/ftxui.hpp&gt;
+
+using namespace ftxui;
+
+int main() {
+    auto document = vbox({
+        text(&quot;FTXUI Learning&quot;) | bold | center,
+        separator(),
+        text(&quot;Hello, FTXUI!&quot;)
+    }) | border;
+
+    auto screen = Screen::Create(
+        Dimension::Full(),
+        Dimension::Fit(document)
+    );
+
+    Render(screen, document);
+    screen.Print();
+
+    return 0;
+}</code></pre></div><h3>3.1 从上到下拆解</h3><ol><li><strong>包含头文件。</strong><code class="inline">ftxui/ftxui.hpp</code> 暴露 FTXUI 的统一接口。</li><li><strong>创建 Element。</strong><code class="inline">text()</code> 创建文字，<code class="inline">separator()</code> 创建分隔线，<code class="inline">vbox()</code> 把多个元素按垂直方向组合。</li><li><strong>添加装饰器。</strong><code class="inline">| bold</code> 加粗标题，<code class="inline">| center</code> 让标题内容居中，<code class="inline">| border</code> 给整体布局加边框。</li><li><strong>创建 Screen。</strong><code class="inline">Dimension::Full()</code> 让屏幕宽度使用终端可用宽度；<code class="inline">Dimension::Fit(document)</code> 让高度按内容所需大小适配。</li><li><strong>Render。</strong>把 Element 树布局并绘制进 Screen 的字符缓冲区。</li><li><strong>Print。</strong>把 Screen 的结果输出到终端。</li></ol><p>这段程序的关键不是“输出了几行文字”，而是你把若干小 Element 组合成了一棵 DOM 树，再把这棵树渲染到一个屏幕缓冲区。这个思路将贯穿后续所有静态界面。</p><details class="details"><summary>为什么 document 可以用 auto？</summary><div class="inside"><p><code class="inline">vbox()</code> 返回 FTXUI 的 Element 类型。教程中使用 <code class="inline">auto</code> 是为了让编译器推导复杂模板类型，减少冗长类型声明。需要长期保存的 UI 可以用 FTXUI 的 <code class="inline">Element</code> 或 <code class="inline">Component</code> 明确声明，但初学阶段先用 auto 更容易读懂。</p></div></details>
+<h2 id="s5">4｜最常用的基础 Element</h2><p>Element 可以理解为一块“界面内容”。最常见的是文字、分隔线和布局容器。一个 Element 可以包含其他 Element，因此界面可以逐层嵌套。</p><h3>4.1 text()：显示文字</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto title = text(&quot;FTXUI&quot;);
+auto subtitle = text(&quot;Terminal User Interface&quot;);</code></pre></div><p><code class="inline">text()</code> 接受 UTF-8 文本并创建文字元素。它本身不会自动添加边框、背景或交互。中文也可以显示，但终端字体与宽字符支持会影响对齐结果；当中文和 ASCII 混排时，视觉宽度不一定等于字符串字节数。</p><h3>4.2 vbox()：垂直排列</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto column = vbox({
+    text(&quot;第一行&quot;),
+    text(&quot;第二行&quot;),
+    text(&quot;第三行&quot;)
+});</code></pre></div><p><code class="inline">vbox()</code> 按传入顺序从上向下放置元素。菜单信息、标题加内容、设置页等纵向结构都适合用它。</p><h3>4.3 hbox()：水平排列</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto row = hbox({
+    text(&quot;CPU&quot;),
+    text(&quot;RAM&quot;),
+    text(&quot;DISK&quot;)
+});</code></pre></div><p><code class="inline">hbox()</code> 按顺序从左向右排列元素。它适合工具栏、标签与输入框组合、左右分栏等。</p><h3>4.4 嵌套布局</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto dashboard = vbox({
+    text(&quot;SYSTEM DASHBOARD&quot;) | bold | center,
+    separator(),
+    hbox({
+        text(&quot;CPU: 45%&quot;),
+        text(&quot;RAM: 68%&quot;)
+    }),
+    hbox({
+        text(&quot;DISK: 32%&quot;),
+        text(&quot;NET: 12 MB/s&quot;)
+    })
+}) | border;</code></pre></div><p>读嵌套布局时，先看最外层：这里是 <code class="inline">vbox()</code>，所以整体有标题、分隔线、第一行指标和第二行指标。再看每个 <code class="inline">hbox()</code>：它们各自负责一行内部的横向排列。不要把“外层纵向”和“内层横向”混为一谈。</p><h3>4.5 filler()：填充剩余空间</h3><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto status_bar = hbox({
+    text(&quot;READY&quot;),
+    filler(),
+    text(&quot;FTXUI 7.0.3&quot;)
+});</code></pre></div><p><code class="inline">filler()</code> 是一个会伸展的空白 Element。放在左右元素之间，会把两端内容推开。它常用于状态栏、标题栏和工具栏。</p>
+<h2 id="s6">5｜Screen、Render 与 Print</h2><p>这三个步骤最好分开理解。Screen 是承载结果的二维字符缓冲区；Render 读取 Element 的布局规则并把字符及样式写入缓冲区；Print 再将缓冲区转换成终端输出。</p><div class="diagram">Element / DOM Tree
+       │
+       ▼
+Render(screen, element)
+       │
+       ▼
+Screen buffer（字符、前景色、背景色）
+       │
+       ▼
+screen.Print()
+       │
+       ▼
+Terminal output</div><p>你之前尝试创建两个 Screen 并分别 Print。这样得到的是两次独立输出，而不是把两个 Screen 自动拼成同一张 UI。要把两个面板放在同一画面中，通常应该先用 <code class="inline">vbox()</code> 或 <code class="inline">hbox()</code> 合成一个根 Element，再创建一个 Screen 并渲染它。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto left = vbox({
+    text(&quot;LEFT PANEL&quot;),
+    separator(),
+    text(&quot;Menu&quot;)
+}) | border;
+
+auto right = vbox({
+    text(&quot;RIGHT PANEL&quot;),
+    separator(),
+    text(&quot;Content&quot;)
+}) | border;
+
+auto page = hbox({ left, right });
+
+auto screen = Screen::Create(
+    Dimension::Full(),
+    Dimension::Fit(page)
+);
+
+Render(screen, page);
+screen.Print();</code></pre></div><h3>静态渲染的边界</h3><p>静态程序一般执行一次 Render 和 Print，然后 main() 返回。它没有进入持续事件循环，因此按方向键不会让菜单移动，按 Enter 也不会触发按钮。文字里写着“按 Enter”不等于程序已经监听了 Enter。</p><p>到了第四课，会改用 <code class="inline">App</code> 和 <code class="inline">Component</code> 建立持续运行的交互程序。此时不再手动每次调用 Screen::Create 和 Print，而是由 App 管理终端生命周期和事件循环。</p>
+<h2 id="s7">6｜常见问题与排错</h2><h3>问题 A：找不到 ftxui/ftxui.hpp</h3><p>通常说明 CMake 依赖没有成功获取，或者目标没有正确链接。确认 <code class="inline">FetchContent_MakeAvailable(ftxui)</code> 已执行，并且目标链接了 <code class="inline">ftxui::ftxui</code>。不要只把头文件路径手工塞进 include path 而忽略库的构建配置。</p><h3>问题 B：undefined reference / linker error</h3><p>这通常是链接阶段的问题。确认 <code class="inline">target_link_libraries()</code> 写在正确的可执行目标上；如果修改了 CMakeLists，重新执行配置命令，再构建。</p><h3>问题 C：中文对齐不准确</h3><p>终端渲染依赖字体和终端对 Unicode 字符宽度的处理。中文字符一般占两个终端列，不能简单使用 <code class="inline">std::string::size()</code> 作为显示宽度。优先使用 FTXUI 的布局和对齐工具，不要自己根据 UTF-8 字节数计算列位置。</p><h3>问题 D：界面显示完立即退出</h3><p>这是静态程序的正常行为：Render 与 Print 完成后 main 返回。若要持续交互，需要后续学习 Component 和 App::Loop()。</p><div class="callout"><strong>调试建议</strong>遇到编译错误时，先看第一条真正的 error，而不是最后一行 make failed。检查错误发生在 configure、compile 还是 link 阶段，再对照对应的 CMake、头文件或代码部分排查。</div>
+<h2 id="s8">本课练习与验收</h2><div class="exercise"><h3>练习一：修改标题与正文</h3><p>将标题改成你自己的项目名称，下面添加至少三行说明文字，并用 <code class="inline">separator()</code> 分开标题和正文。</p><h3>练习二：做一个左右双栏</h3><p>左边用 <code class="inline">vbox()</code> 放三个菜单文字，右边用 <code class="inline">vbox()</code> 放标题和两行正文，再用 <code class="inline">hbox()</code> 把左右面板组合起来。</p><h3>练习三：状态栏</h3><p>使用 <code class="inline">hbox()</code>、<code class="inline">filler()</code> 和 <code class="inline">dim</code> 做一条左侧显示 READY、右侧显示版本的状态栏。</p></div><h3>自检清单</h3><ul class="checklist"><li>能解释 Screen、DOM、Component 的职责。</li><li>能独立写出 CMakeLists.txt 并链接 FTXUI。</li><li>能使用 text、vbox、hbox、separator、border。</li><li>理解 Dimension::Full 与 Dimension::Fit 的区别。</li><li>理解静态 Render/Print 不等于交互事件循环。</li></ul><h3>官方资料</h3><ul class="source-list"><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/guide/getting-started" target="_blank" rel="noreferrer">Getting Started · FTXUI 7.0.3</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/guide/mental-model" target="_blank" rel="noreferrer">Mental Model · 三层模块与 Element/Component 区别</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/api/dom" target="_blank" rel="noreferrer">DOM API Reference</a></li></ul><nav class="footer-nav"><span></span><a href="02_FTXUI布局系统.html">第二课：FTXUI 布局系统 →</a></nav></article></main></div><footer class="site-footer">FTXUI 学习笔记 · 示例以 FTXUI v7.0.3 官方 API 为基准；请在本地按实际编译结果验证。网页本身不依赖 CDN，可离线阅读。</footer><button class="backtop" aria-label="返回顶部">↑</button><script>
+(function(){
+ const bar=document.querySelector('.progressline');
+ function update(){if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?(d.scrollTop/max*100):0)+'%';}
+ window.addEventListener('scroll',update,{passive:true});update();
+ document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+   const code=btn.closest('.code-wrap').querySelector('code'); const text=code.innerText;
+   try{await navigator.clipboard.writeText(text);btn.textContent='已复制';}
+   catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='已复制';}
+   setTimeout(()=>btn.textContent='复制代码',1300);
+ }));
+ const back=document.querySelector('.backtop');if(back)back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script></body></html>
