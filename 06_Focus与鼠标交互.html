@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>第六课：Focus 焦点管理与鼠标交互 | FTXUI 从零学习</title><meta name="description" content="理解 Focused、Active、Focusable、TakeFocus；掌握鼠标按下/释放/移动/滚轮、Hoverable、reflect(Box) 与自定义命中测试。"><style>
+:root{--bg:#eef3f2;--paper:#fff;--ink:#172c31;--muted:#617579;--line:#dce6e3;--teal:#087f76;--teal2:#20a99b;--mint:#e8f7f3;--blue:#eaf2fb;--gold:#fff5dd;--rose:#fff0f2;--code:#102329;--code-ink:#d9eeee;--shadow:0 18px 48px rgba(17,53,56,.08);--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.82 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}.topbar{position:sticky;top:0;z-index:20;background:rgba(16,35,41,.97);color:#e9f7f4;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}.top-inner{max-width:1480px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.08em}.brand small{display:block;color:#9fc5bf;font-size:10px;letter-spacing:.16em;font-weight:650}.top-links{display:flex;gap:12px;flex-wrap:wrap}.top-links a{color:#c7e6e0;font-size:13px}.shell{max-width:1480px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}.sidebar{position:sticky;top:78px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 98px);overflow:auto}.side-label{font-size:11px;font-weight:850;letter-spacing:.14em;color:#829492;margin:4px 0 12px}.side-nav{display:grid;gap:3px}.side-nav a{display:block;padding:7px 10px;border-radius:9px;color:#4c6264;font-size:13px;line-height:1.5}.side-nav a:hover{background:var(--mint);color:var(--teal);text-decoration:none}.side-nav a.sub{padding-left:22px;font-size:12px;color:#718487}.main{min-width:0}.hero{background:linear-gradient(125deg,#102d34,#164f50 58%,#237f79);color:#effaf7;border-radius:24px;padding:34px 38px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"FTXUI";position:absolute;right:24px;bottom:-34px;font-size:120px;line-height:1;font-weight:900;letter-spacing:-.08em;color:rgba(255,255,255,.045);pointer-events:none}.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#9fd6cc;font-weight:800}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:10px 0 12px;letter-spacing:-.03em}.hero p{max-width:850px;color:#d5ebe6;margin:0}.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 10px;font-size:12px;color:#e0f2ee}.content{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:34px 40px;margin-top:22px;box-shadow:var(--shadow)}h2{font-size:25px;line-height:1.35;margin:42px 0 14px;padding-top:8px;letter-spacing:-.02em}h2:first-child{margin-top:0}h3{font-size:19px;margin:28px 0 10px;line-height:1.45}h4{font-size:16px;margin:22px 0 8px}p{margin:10px 0 15px}ul,ol{padding-left:24px}li{margin:6px 0}strong{color:#173b3c}.lead{font-size:17px;color:#38575a}.muted{color:var(--muted)}.small{font-size:13px}.callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;background:#f5fbf9;margin:18px 0}.callout.warn{border-left-color:#d79b2d;background:#fffaf0}.callout.info{border-left-color:#528bc8;background:#f4f8fd}.callout.danger{border-left-color:#d36a71;background:#fff6f6}.callout strong{display:block;margin-bottom:4px}.diagram{white-space:pre;overflow:auto;background:#102329;color:#d9eeee;border-radius:13px;padding:18px 20px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:14px 0 20px}.code-wrap{position:relative;margin:16px 0 20px;background:var(--code);border-radius:14px;overflow:hidden;border:1px solid #25454a}.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#18353b;border-bottom:1px solid #2a4a4f;color:#9fc5bf;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.copy{border:1px solid #54757a;border-radius:7px;background:transparent;color:#d8eeea;padding:4px 9px;font-size:12px;cursor:pointer}.copy:hover{background:#28545a}.code-wrap pre{margin:0;padding:17px 19px;overflow:auto;color:var(--code-ink);font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Cascadia Code",monospace;tab-size:4}.code-wrap code{font:inherit;white-space:pre}.inline{background:#eaf3f1;color:#155b56;padding:2px 5px;border-radius:5px;font: .92em ui-monospace,monospace}table{border-collapse:collapse;width:100%;margin:15px 0 22px;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#f0f7f5;color:#25484a;font-weight:800}tr:nth-child(even) td{background:#fbfdfc}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.card h3,.card h4{margin-top:0}.card.tint{background:#f4faf8}.card.blue{background:#f4f8fd}.card.gold{background:#fffaf0}.card p:last-child{margin-bottom:0}.tag{display:inline-block;background:#e7f4f1;color:#17665f;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;margin-right:5px}.steps{counter-reset:step;display:grid;gap:10px;margin:16px 0}.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}.step:before{counter-increment:step;content:counter(step);width:30px;height:30px;border-radius:50%;background:#e4f3ef;color:#087f76;font-weight:900;display:grid;place-items:center}.step p{margin:2px 0}.toc-note{padding:13px 15px;background:#f4f8fd;border-radius:11px;font-size:13px;color:#526b7d}.exercise{border:1px solid #d8e9e4;background:#f4faf8;border-radius:15px;padding:18px 20px;margin:20px 0}.exercise h3{margin:0 0 10px}.checklist{list-style:none;padding:0}.checklist li{padding-left:27px;position:relative}.checklist li:before{content:"□";position:absolute;left:0;color:var(--teal);font-size:18px;line-height:1.35}.details{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}.details summary{cursor:pointer;padding:12px 15px;background:#f7faf9;font-weight:750}.details .inside{padding:14px 17px}.swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0}.swatch{border-radius:9px;min-height:48px;display:flex;align-items:end;padding:6px;color:white;font-size:11px;font-weight:750;text-shadow:0 1px 2px #0008}.progress-demo{height:12px;background:#e8eeec;border-radius:99px;overflow:hidden}.progress-demo span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2387d5,#9b7de6,#dc72a7)}.footer-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.footer-nav a{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#f8fbfa;font-size:13px;font-weight:700}.source-list li{margin:8px 0;overflow-wrap:anywhere}.backtop{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:42px;height:42px;background:#143a3f;color:#fff;font-size:18px;cursor:pointer;box-shadow:var(--shadow)}.progressline{position:fixed;left:0;top:0;height:3px;background:#48c5ac;z-index:30;width:0}footer.site-footer{max-width:1480px;margin:0 auto;padding:0 22px 32px;color:#708184;font-size:12px}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:27px 26px}.hero{padding:28px}.hero:after{font-size:80px}}@media(max-width:620px){.top-inner{padding:10px 14px;align-items:flex-start;flex-direction:column}.top-links{gap:10px}.shell{margin:16px auto;padding:0 12px;gap:14px}.content{padding:22px 17px}.hero{padding:24px 20px}.two{grid-template-columns:1fr}.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}table{display:block;overflow-x:auto;white-space:normal}.side-nav{grid-template-columns:1fr 1fr}.diagram{font-size:11px;padding:14px}.footer-nav{flex-direction:column}.hero:after{font-size:64px;right:12px}}
+@media print{body{background:#fff}.topbar,.sidebar,.backtop,.copy,.progressline{display:none!important}.shell{display:block;max-width:none;margin:0;padding:0}.hero,.content{box-shadow:none;border:1px solid #ccc;break-inside:avoid}.content{padding:18px}.code-wrap{break-inside:avoid}.code-wrap pre{white-space:pre-wrap}.footer-nav{display:none}}
+
+.zero-start{margin:0 0 34px;padding:26px 28px;border:1px solid #d7e7e2;border-radius:18px;background:linear-gradient(180deg,#fbfefd,#f6faf9)}
+.zero-kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:#148477;margin-bottom:8px}
+.zero-start>h2{margin:4px 0 14px;padding:0;font-size:27px}.zero-start h3{margin-top:28px}.zero-start p{max-width:980px}
+.lesson-figure{margin:17px 0 24px;border:1px solid #dce8e4;border-radius:17px;padding:12px;background:#fff;box-shadow:0 8px 22px rgba(24,63,62,.05);overflow:hidden}
+.figure-top{display:flex;justify-content:space-between;gap:8px;padding:2px 5px 10px;color:#66817f;font-size:11px;font-weight:800;letter-spacing:.08em}
+.lesson-svg{display:block;width:100%;height:auto;border-radius:12px}.lesson-figure figcaption{padding:10px 6px 2px;color:#637777;font-size:12px;line-height:1.6}
+.line-explain{padding-left:24px}.line-explain li{padding:5px 0}.line-explain strong{color:#116e63}
+.mistake-list li{padding:5px 0}.beginner-bottom{margin-top:18px;padding:15px 17px;border-radius:12px;background:#eaf6f2;color:#315c55;font-size:14px}
+.zero-start table{font-size:13px}.zero-start th{white-space:normal}
+@media(max-width:620px){.zero-start{padding:19px 15px}.zero-start>h2{font-size:22px}.figure-top{font-size:10px}}
+@media print{.lesson-figure{break-inside:avoid;box-shadow:none}.zero-start{break-inside:auto}}
+</style></head><body><div class="progressline"></div><header class="topbar"><div class="top-inner"><div class="brand">FTXUI 从零学习<small>CPP TERMINAL UI · COURSE 06 / 18</small></div><nav class="top-links"><a href="index.html">课程首页</a><a href="01_认识FTXUI与基础渲染.html">第1课</a><a href="02_FTXUI布局系统.html">第2课</a><a href="03_FTXUI样式系统与主题设计.html">第3课</a><a href="04_FTXUI_Component交互系统.html">第4课</a><a href="05_Event与快捷键.html">上一课</a><a href="07_高级内置控件.html">下一课</a></nav></div></header><div class="shell"><aside class="sidebar"><div class="side-label">本课目录 · CONTENTS</div><nav class="side-nav"><a href="#zero-start">从零基础开始：本课导读与图解</a><a href="#s1">为什么焦点决定交互体验</a><a href="#s2">Focusable、Focused、Active 与 TakeFocus</a><a href="#s3">Container 的焦点导航规律</a><a href="#s4">鼠标事件的数据结构</a><a href="#s5">Hoverable：检测鼠标悬停</a><a href="#s6">reflect(Box)：自定义区域命中测试</a><a href="#s7">滚轮与自定义鼠标动作</a><a href="#s8">练习与官方资料</a></nav><div class="toc-note" style="margin-top:15px">学习基准：FTXUI 7.0.3 · C++17 · CMake · GCC / MSYS2 UCRT64。API 名称和示例以 7.0.3 官方文档为基准。</div></aside><main class="main"><section class="hero"><div class="eyebrow">LESSON 06 · ADVANCED FTXUI</div><h1>第六课：Focus 焦点管理与鼠标交互</h1><p>理解 Focused、Active、Focusable、TakeFocus；掌握鼠标按下/释放/移动/滚轮、Hoverable、reflect(Box) 与自定义命中测试。</p><div class="hero-meta"><span class="pill">FTXUI 7.0.3</span><span class="pill">C++17</span><span class="pill">零基础逐步讲解</span><span class="pill">SVG 效果图</span><span class="pill">原理解释</span><span class="pill">代码拆解</span><span class="pill">练习与排错</span></div></section><article class="content"><section class="zero-start" id="zero-start">
+<div class="zero-kicker">BEGINNER PATH · 从零开始的详细导读</div>
+<h2>先别急着背 API：先理解本课要解决什么问题</h2>
+<p class="lead">解释为什么有些控件能接收键盘输入、有些不能；如何把焦点移动到指定控件，并让鼠标点击、悬停和滚轮具备清楚的行为。</p>
+<div class="two">
+  <div class="card tint"><h3>用一个生活比喻理解</h3><p>焦点像麦克风：一个时刻通常只有当前活动控件能优先接收键盘输入。鼠标则像指针，先确定指针所在的屏幕区域，再判断该区域对应哪个控件。</p></div>
+  <div class="card blue"><h3>需要哪些基础？</h3><p>会使用 Container 和 Event。理解坐标 x/y、矩形区域和 bool 状态会很有帮助。</p></div>
+</div>
+<div class="callout info"><strong>零基础阅读方法</strong>先读术语表，再看效果图，接着沿着工作流程读代码。不要只记函数名称；每次看到一个 API，都问自己：它接收什么、修改什么、返回什么、什么时候执行？</div>
+<h3>1. 本课关键词：先把术语说清楚</h3>
+<p>下表中的词会在本课反复出现。先理解中文含义，再回到后面的代码中找出它出现的位置。C++/FTXUI 中同一个词可能有严格的类型含义，因此不要只靠日常语言猜测。</p>
+<table><thead><tr><th style="width:22%">术语</th><th>准确含义</th></tr></thead><tbody><tr><th>Focusable</th><td>组件是否具备接收焦点的能力。</td></tr><tr><th>Focused</th><td>组件本身是否正处于用户键盘焦点。</td></tr><tr><th>Active</th><td>组件是否是父容器当前活动分支；它的后代也可能使父组件 Active。</td></tr><tr><th>TakeFocus</th><td>请求焦点系统将焦点移动到该组件。</td></tr><tr><th>Mouse</th><td>鼠标事件数据，包括动作、按钮、坐标和修饰键等。</td></tr><tr><th>Box</th><td>矩形边界，通常用 min/max 坐标描述。</td></tr></tbody></table>
+<h3>2. 一张图看懂本课的工作流程</h3>
+<p>阅读箭头时，从左向右理解：每一步都依赖上一步产生的信息。某些课程的最后一步是绘制，另一些课程的最后一步是事件消费或状态更新；不要把所有 API 都理解成“显示界面”。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 01</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 250" role="img" aria-label="本课工作流程" xmlns="http://www.w3.org/2000/svg"><title>本课工作流程</title><desc>从输入/状态到可见结果的完整路径</desc><defs><linearGradient id="flowbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff8f5"/><stop offset="1" stop-color="#f4f7fc"/></linearGradient></defs><rect x="1" y="1" width="998" height="248" rx="20" fill="url(#flowbg)" stroke="#dce8e4"/><text x="28" y="38" font-size="20" font-weight="800" fill="#17383b">本课工作流程</text><text x="28" y="62" font-size="11" letter-spacing="1.4" fill="#64807f">从输入/状态到可见结果的完整路径</text><rect x="24.0" y="94" width="176.0" height="112" rx="13" fill="#e7f4f1" stroke="#9acfc2"/><circle cx="46.0" cy="116" r="12" fill="#173e42"/><text x="46.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">1</text><text x="112.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Container</text><text x="112.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40"> 选择活动子组件</text><path d="M 203.0 150.0 L 214.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 208.0 145.0 L 214.0 150.0 L 208.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="218.0" y="94" width="176.0" height="112" rx="13" fill="#eaf2fb" stroke="#aac5e5"/><circle cx="240.0" cy="116" r="12" fill="#173e42"/><text x="240.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">2</text><text x="306.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">用户按 Tab 或</text><text x="306.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">程序请求焦点</text><path d="M 397.0 150.0 L 408.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 402.0 145.0 L 408.0 150.0 L 402.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="412.0" y="94" width="176.0" height="112" rx="13" fill="#fff4df" stroke="#e5c987"/><circle cx="434.0" cy="116" r="12" fill="#173e42"/><text x="434.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">3</text><text x="500.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">目标组件 Take</text><text x="500.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">Focus / F</text><path d="M 591.0 150.0 L 602.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 596.0 145.0 L 602.0 150.0 L 596.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="606.0" y="94" width="176.0" height="112" rx="13" fill="#f7ecf4" stroke="#d8b4d0"/><circle cx="628.0" cy="116" r="12" fill="#173e42"/><text x="628.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">4</text><text x="694.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">鼠标事件带着坐标到</text><text x="694.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">达</text><path d="M 785.0 150.0 L 796.0 150.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><path d="M 790.0 145.0 L 796.0 150.0 L 790.0 155.0" stroke="#4d8881" stroke-width="2.5" fill="none"/><rect x="800.0" y="94" width="176.0" height="112" rx="13" fill="#eaf5eb" stroke="#a9d0ae"/><circle cx="822.0" cy="116" r="12" fill="#173e42"/><text x="822.0" y="120" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">5</text><text x="888.0" y="136" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">组件按命中区域判断</text><text x="888.0" y="153" font-size="12.5" text-anchor="middle" font-weight="800" fill="#1b3c40">是否处理</text></svg><figcaption>流程图：把本课的关键操作按实际发生顺序连起来。</figcaption></figure>
+<h3>3. 先看效果图：最终界面大概是什么样</h3>
+<p>图中的终端窗口是教学示意图，使用 SVG 精确绘制了面板结构、标签和数值，便于观察布局关系。它不是从 FTXUI 程序截取的真实运行截图；实际字符边框、字体宽度、颜色和尺寸要以你本机运行结果为准。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 02</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 390" role="img" aria-label="焦点与鼠标：键盘焦点、悬停区和点击区" xmlns="http://www.w3.org/2000/svg"><title>焦点与鼠标：键盘焦点、悬停区和点击区</title><desc>FOCUS / HOVER / CLICK / WHEEL。教学示意图，不是实际程序截屏。</desc><defs><linearGradient id="termhead" x1="0" x2="1"><stop stop-color="#15323a"/><stop offset="1" stop-color="#205b5a"/></linearGradient></defs><rect x="1" y="1" width="998" height="388" rx="20" fill="#0e2028" stroke="#31545a"/><path d="M20 1 H980 Q999 1 999 20 V60 H1 V20 Q1 1 20 1" fill="url(#termhead)"/><circle cx="28" cy="30" r="6" fill="#ed7778"/><circle cx="49" cy="30" r="6" fill="#e7bd58"/><circle cx="70" cy="30" r="6" fill="#5fc49b"/><text x="95" y="35" fill="#e2f4ef" font-size="15" font-weight="800">焦点与鼠标：键盘焦点、悬停区和点击区</text><text x="965" y="35" fill="#9fc6bf" font-size="10" text-anchor="end" letter-spacing="1.1">FOCUS / HOVER / CLICK / WHEEL</text><text x="34" y="91" fill="#81b9b0" font-size="11" letter-spacing="1.5">TERMINAL PREVIEW / EDUCATIONAL MOCKUP</text><rect x="28.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">FOCUS</text><text x="46.0" y="176" fill="#eff8f5" font-size="20" font-weight="800">[ INPUT ]</text><text x="46.0" y="201" fill="#92aaa9" font-size="11">键盘当前输入位置</text><rect x="508.0" y="112.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="526.0" y="137" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">HOVER</text><text x="526.0" y="176" fill="#eff8f5" font-size="20" font-weight="800">Pointer over</text><text x="526.0" y="201" fill="#92aaa9" font-size="11">鼠标位于控件区域</text><rect x="28.0" y="240.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="46.0" y="265" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">CLICK</text><text x="46.0" y="304" fill="#eff8f5" font-size="20" font-weight="800">Left Press</text><text x="46.0" y="329" fill="#92aaa9" font-size="11">左键按下事件</text><rect x="508.0" y="240.0" width="464.0" height="112" rx="13" fill="#152c34" stroke="#31545a"/><text x="526.0" y="265" fill="#83c6bb" font-size="11" font-weight="800" letter-spacing="1.2">WHEEL</text><text x="526.0" y="304" fill="#eff8f5" font-size="20" font-weight="800">Wheel Down</text><text x="526.0" y="329" fill="#92aaa9" font-size="11">滚轮向下</text><text x="34" y="374" fill="#668b8a" font-size="10">图中数值和界面仅用于解释概念；真实输出以本机终端和程序运行为准。</text></svg><figcaption>效果示意：用于先建立“运行后会看到什么”的直观印象。不是实际运行截图。</figcaption></figure>
+<h3>4. 容易混淆的两种理解</h3>
+<p>初学者最容易把“看起来相似”的 API 当成同一种功能。左侧展示常见误区，右侧给出准确的判断方式。遇到问题时，先判断自己要解决的是布局、绘制、事件、状态还是线程问题，再选择对应 API。</p>
+<figure class="lesson-figure"><div class="figure-top"><span>图解 03</span><span>SVG 矢量示意 · 可离线缩放</span></div><svg class="lesson-svg" viewBox="0 0 1000 270" role="img" aria-label="常见误解与正确理解" xmlns="http://www.w3.org/2000/svg"><title>常见误解与正确理解</title><desc>左侧为常见误区，右侧为更可靠的处理方式。</desc><rect x="1" y="1" width="998" height="268" rx="20" fill="#f5f8f7" stroke="#dce8e4"/><text x="28" y="38" fill="#17383b" font-size="19" font-weight="800">常见误解与正确理解</text><rect x="26" y="58" width="454" height="184" rx="14" fill="#fff2f1" stroke="#e7b8b4"/><rect x="520" y="58" width="454" height="184" rx="14" fill="#edf8f3" stroke="#a9d6c4"/><text x="48" y="88" fill="#a84f52" font-size="14" font-weight="800">✕ 只看组件有没有画出来</text><text x="542" y="88" fill="#167b63" font-size="14" font-weight="800">✓ 分别检查 Focusable、Active、Focused</text><text x="48" y="125" dy="0" fill="#674c4d" font-size="13">元素可见不等于可聚焦；没有焦点能力或不在活动路径上，就不会成为当前键盘目标。</text><text x="542" y="125" dy="0" fill="#3e6258" font-size="13">再检查终端鼠标支持、Box 命中区域和事件动作。</text><path d="M 486 150 H 514" stroke="#7b9992" stroke-width="2"/><path d="M 506 144 L 514 150 L 506 156" stroke="#7b9992" stroke-width="2" fill="none"/></svg><figcaption>对照图：把错误心智模型替换成更准确的模型。</figcaption></figure>
+<h3>5. 本课 API 对照：每个函数负责什么</h3>
+<p>API 名字只是入口，真正需要理解的是参数和副作用。下面把最常用的 API 按职责解释。参数的生命周期、指针/引用是否需要长期有效、返回值是否表示“已经处理”，都要结合具体函数看。</p>
+<table><thead><tr><th style="width:34%">API / 写法</th><th>作用与阅读重点</th></tr></thead><tbody><tr><th><code>Focusable()</code></th><td>返回组件是否可以获得焦点。</td></tr><tr><th><code>Focused()</code></th><td>查询组件是否当前拥有键盘焦点。</td></tr><tr><th><code>Active()</code></th><td>查询组件是否位于父容器当前活动分支。</td></tr><tr><th><code>TakeFocus()</code></th><td>请求焦点系统把焦点切换到此组件。</td></tr><tr><th><code>event.is_mouse()</code></th><td>检查是否为鼠标事件。</td></tr><tr><th><code>event.mouse()</code></th><td>取得 Mouse 对象，读取动作、按钮和坐标。</td></tr><tr><th><code>reflect(box)</code></th><td>把元素实际绘制区域写入 Box 变量，供命中测试使用。</td></tr></tbody></table>
+<h3>5.5 C++ 语法小词典：别被符号吓住</h3>
+<p>FTXUI 是 C++ 库，所以你看到的代码同时包含 C++ 语法和 FTXUI API。API 是库提供的名字；<code class="inline">auto</code>、<code class="inline">&amp;</code>、<code class="inline">[&amp;]</code>、<code class="inline">-&gt;</code> 则是 C++ 语言语法。先分清这两类，遇到编译错误时才知道应该查 FTXUI 文档还是 C++ 语法。</p>
+<table><thead><tr><th style="width:28%">C++ 写法</th><th>从零解释</th></tr></thead><tbody><tr><th><code>auto x = ...;</code></th><td>让编译器根据右侧表达式推导 x 的类型。auto 不是动态类型；变量创建后类型仍然固定。</td></tr><tr><th><code>&amp;value</code></th><td>在表达式中通常表示取变量地址；在函数参数位置常用于把原变量交给控件引用/指针绑定，目的是让控件能更新原变量，而不是只得到一份副本。</td></tr><tr><th><code>[&amp;](...) { ... }</code></th><td>这是 Lambda 表达式。方括号是捕获列表；[&amp;] 表示按引用捕获外部变量，变量必须在回调使用期间仍然存活。</td></tr><tr><th><code>object-&gt;member()</code></th><td>通过指针或类似智能指针的对象访问成员。Component 常用 -&gt;Render() 调用组件成员函数。</td></tr></tbody></table>
+<div class="callout info"><strong>一个特别容易误会的符号：&amp;</strong><code class="inline">Input(&amp;username)</code> 里的 <code class="inline">&amp;username</code> 是把已有变量交给控件绑定；<code class="inline">[&amp;]</code> 则是 Lambda 捕获列表，表示回调可以按引用访问外部变量。外观都有 &amp;，但语法位置不同，作用也不同。</div>
+<h3>6. 从一小段代码开始逐行读懂</h3>
+<p>下面不是要求你一次记住全部语法。先把代码看成一组明确步骤：声明数据、创建对象、组合结构、调用操作。C++ 的花括号、圆括号、指针、引用和 lambda 都有自己的语法含义；不要根据外观猜测。</p>
+<div class="code-wrap"><div class="code-head"><span>cpp · 本课微型示例</span><button class="copy" type="button">复制代码</button></div><pre><code>Box button_box;
+bool clicked = false;
+auto button = Renderer([&amp;] {
+    return text(&quot;Click me&quot;) | borderRounded | reflect(button_box);
+});
+auto ui = button | CatchEvent([&amp;](Event event) {
+    if (!event.is_mouse()) return false;
+    const auto m = event.mouse();
+    if (m.button == Mouse::Left &amp;&amp; m.motion == Mouse::Pressed &amp;&amp;
+        button_box.Contain(m.x, m.y)) {
+        clicked = true;
+        return true;
+    }
+    return false;
+});</code></pre></div>
+<ol class="line-explain"><li><strong>第 1 步：</strong>Box 用来保存按钮渲染后占据的区域，不要手动猜坐标。</li><li><strong>第 2 步：</strong>reflect(button_box) 把 Element 的区域反馈到 Box。</li><li><strong>第 3 步：</strong>CatchEvent 检查事件是不是鼠标事件。</li><li><strong>第 4 步：</strong>event.mouse() 取得鼠标数据；示例只响应左键按下。</li><li><strong>第 5 步：</strong>Contain(x,y) 检查鼠标点是否位于按钮矩形内。</li><li><strong>第 6 步：</strong>命中后更新业务状态并返回 true，表示该点击已处理。</li></ol>
+<div class="callout warn"><strong>初学者检查点</strong>如果这段代码编译失败，不要一次修改多个地方。先检查头文件是否包含、变量是否已声明、参数类型是否匹配、括号是否成对，再看 FTXUI API 是否与 7.0.3 版本一致。</div>
+<h3>7. 本课常见错误：先理解原因，再记修复方式</h3>
+<ul class="mistake-list"><li>把 Focused 和 Active 当成同义词：父级可以 Active，而焦点落在它内部的子控件。</li><li>认为所有终端都支持鼠标：需启用鼠标追踪，终端设置和远程连接可能影响行为。</li><li>用固定猜测坐标处理点击：窗口缩放或布局变化后坐标会错；应使用 reflect(Box) 记录实际区域。</li><li>只判断鼠标 Left，没有判断 Pressed/Released：一次点击通常包含多个动作阶段。</li></ul>
+<div class="beginner-bottom"><strong>建议学习顺序：</strong>先运行本课已有的最小示例 → 改一个参数观察变化 → 再读完整示例 → 最后完成课后练习。每次只改一个变量，观察因果关系，学习速度反而更快。</div>
+</section><h2 id="s1">1｜为什么焦点决定交互体验</h2><p class="lead">在终端 UI 中，键盘通常一次只操作一个主要控件。这个控件就是当前获得焦点的组件。Input 获得焦点时字符进入输入框；Menu 获得焦点时方向键切换条目；Button 获得焦点时 Enter 可以触发它。</p><p>焦点不是简单的“视觉高亮”。它是事件路由的状态：Container 会把键盘事件优先交给当前活动子组件，再根据未处理事件执行方向导航或 Tab 切换。</p><div class="diagram">App
+ └── Container::Vertical
+      ├── Input       ← 当前焦点
+      ├── Checkbox
+      └── Button
+
+Tab：Input → Checkbox → Button
+当前焦点组件优先接收键盘事件</div><h2 id="s2">2｜Focusable、Focused、Active 与 TakeFocus</h2><table><thead><tr><th>API</th><th>含义</th><th>适用场景</th></tr></thead><tbody><tr><td><code>Focusable() const</code></td><td>组件是否可以获得键盘焦点</td><td>自定义组件决定是否加入焦点导航</td></tr><tr><td><code>Focused()</code></td><td>组件当前是否真正获得焦点</td><td>按焦点改变边框、颜色或光标样式</td></tr><tr><td><code>Active()</code></td><td>组件是否是父容器当前活动子项</td><td>判断所在分支是否处于活动路径</td></tr><tr><td><code>TakeFocus()</code></td><td>请求祖先容器把焦点移到当前组件</td><td>点击自定义区域后主动获取键盘焦点</td></tr></tbody></table><p><code class="inline">Focused()</code> 和 <code class="inline">Active()</code> 不相同。一个组件可能在结构中处于活动分支，但由于子组件或焦点链条件不同，不一定就是最终获得焦点的叶子。做自定义控件时，通常要明确实现 <code class="inline">Focusable()</code> 并在需要时调用 <code class="inline">TakeFocus()</code>。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>class MyWidget : public ComponentBase {
+ public:
+  bool Focusable() const override {
+    return true;
+  }
+
+  Element OnRender() override {
+    auto view = text(&quot;My widget&quot;);
+    if (Focused()) {
+      view = view | inverted;
+    }
+    return view | borderRounded;
+  }
+};</code></pre></div><h2 id="s3">3｜Container 的焦点导航规律</h2><p>Container 不只是把组件摆在一起。它还建立父子关系、事件路由和焦点导航顺序。</p><table><thead><tr><th>容器</th><th>主要导航</th><th>常见用途</th></tr></thead><tbody><tr><td>Vertical</td><td>上/下方向键、Tab 与 Shift+Tab</td><td>表单、垂直列表、设置页面</td></tr><tr><td>Horizontal</td><td>左/右方向键、Tab 与 Shift+Tab</td><td>按钮行、水平工具栏</td></tr><tr><td>Tab</td><td>由选中索引决定活动页</td><td>多页面应用</td></tr><tr><td>Stacked</td><td>按堆叠顺序路由事件</td><td>对话框、窗口层、覆盖组件</td></tr></tbody></table><p>方向键可能先被当前控件消费。例如 Input 可能使用左右键移动光标，Menu 使用上下键移动选项。因此不能把“方向键一定移动焦点”当成固定规则；先由焦点组件处理，未处理的事件再交给父容器，是理解行为的关键。</p><div class="callout info"><strong>建议</strong>事件树的焦点顺序尽量贴近用户看到的操作顺序。把视觉位置完全打乱而不调整焦点顺序，会让 Tab 导航显得不连贯。</div><h2 id="s4">4｜鼠标事件的数据结构</h2><p>鼠标事件通过 <code class="inline">event.is_mouse()</code> 判断。通过 <code class="inline">event.mouse()</code> 可以读取鼠标按钮、动作类型、终端坐标和修饰键。</p><table><thead><tr><th>字段 / 枚举</th><th>含义</th><th>常见值</th></tr></thead><tbody><tr><td><code>button</code></td><td>鼠标按钮或滚轮方向</td><td><code>Mouse::Left</code>、<code>Mouse::Right</code>、<code>WheelUp</code>、<code>WheelDown</code></td></tr><tr><td><code>motion</code></td><td>鼠标动作类型</td><td><code>Pressed</code>、<code>Released</code>、<code>Moved</code></td></tr><tr><td><code>x / y</code></td><td>终端单元格坐标</td><td>相对于终端坐标空间</td></tr><tr><td>修饰键</td><td>鼠标按下时是否同时使用 Shift/Ctrl/Meta</td><td>可用于扩展选择行为</td></tr></tbody></table><p>点击通常需要区分 Pressed 和 Released。若只检查 Left，鼠标按下、释放和移动都可能被误认为同一种动作。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>if (event.is_mouse()) {
+    const auto mouse = event.mouse();
+
+    if (mouse.button == Mouse::Left &amp;&amp;
+        mouse.motion == Mouse::Pressed) {
+        // 左键按下
+        return true;
+    }
+
+    if (mouse.button == Mouse::WheelDown) {
+        // 滚轮向下
+        return true;
+    }
+}
+return false;</code></pre></div><h2 id="s5">5｜Hoverable：检测鼠标悬停</h2><p>当需求只是知道鼠标是否位于某个 Component 上方时，优先用内置 <code class="inline">Hoverable</code>，不必自己写坐标命中判断。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>bool hovered = false;
+auto button = Button(&quot;Open&quot;, [] {});
+button |= Hoverable(&amp;hovered);
+
+auto ui = Renderer(button, [&amp;] {
+    return vbox({
+        button-&gt;Render(),
+        text(hovered ? &quot;Mouse over&quot; : &quot;Mouse away&quot;)
+    });
+});</code></pre></div><p><code class="inline">Hoverable(&hovered)</code> 会把悬停状态写入 bool。你可以在 Renderer 中读取这个状态来改变视觉样式。状态变量必须比组件活得更久，不能引用已经销毁的局部变量。</p><p>如果还需要进入/离开回调，可以使用 Hoverable 的回调重载：</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>auto hover_component = Hoverable(
+    button,
+    [&amp;] { status = &quot;entered&quot;; },
+    [&amp;] { status = &quot;left&quot;; }
+);</code></pre></div><h2 id="s6">6｜reflect(Box)：自定义区域命中测试</h2><p>某些界面不是一个标准按钮，而是一张可点击卡片、图表绘图区或自定义 Canvas。此时可以使用 <code class="inline">reflect(box)</code> 在渲染时记录元素的矩形边界，再在事件回调中判断点击坐标是否位于该矩形。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>#include &lt;ftxui/component/app.hpp&gt;
+#include &lt;ftxui/component/component.hpp&gt;
+#include &lt;ftxui/dom/elements.hpp&gt;
+using namespace ftxui;
+
+int main() {
+  auto app = App::TerminalOutput();
+  Box card_box;
+  bool clicked = false;
+
+  auto ui = Renderer([&amp;] {
+    return text(clicked ? &quot;Clicked&quot; : &quot;Click this card&quot;)
+           | borderRounded
+           | reflect(card_box);
+  });
+
+  ui |= CatchEvent([&amp;](Event event) {
+    if (!event.is_mouse()) return false;
+    const auto mouse = event.mouse();
+    if (mouse.button == Mouse::Left &amp;&amp;
+        mouse.motion == Mouse::Pressed &amp;&amp;
+        card_box.Contain(mouse.x, mouse.y)) {
+      clicked = true;
+      return true;
+    }
+    return false;
+  });
+
+  app.Loop(ui);
+}</code></pre></div><p>注意：<code class="inline">reflect(box)</code> 是在布局/渲染流程中把实际 Box 写入变量，命中测试应在该区域已经完成布局后进行。终端窗口改变大小时 Box 会重新计算，因此不要把旧坐标永久缓存为固定值。</p><div class="callout warn"><strong>坐标注意</strong>FTXUI 鼠标坐标是终端字符单元格坐标，不是像素坐标。不要把浏览器或图形界面里的像素坐标计算方式直接搬过来。</div><h2 id="s7">7｜滚轮与自定义鼠标动作</h2><p>滚轮事件常用于自定义滚动区域。简单情况下可在 CatchEvent 中更新一个 0 到 1 的滚动位置状态，复杂内容建议使用 FTXUI 的 frame 与 scroll 装饰器（下一课会讲）。</p><div class="code-wrap"><div class="code-head"><span>cpp · 示例代码</span><button class="copy" type="button">复制代码</button></div><pre><code>float scroll_y = 0.0f;
+auto ui = root | CatchEvent([&amp;](Event event) {
+    if (!event.is_mouse()) return false;
+    const auto mouse = event.mouse();
+
+    if (mouse.button == Mouse::WheelDown) {
+        scroll_y = std::min(1.0f, scroll_y + 0.08f);
+        return true;
+    }
+    if (mouse.button == Mouse::WheelUp) {
+        scroll_y = std::max(0.0f, scroll_y - 0.08f);
+        return true;
+    }
+    return false;
+});</code></pre></div><p>这个片段展示事件处理逻辑；真正的内容滚动还需要把 scroll_y 应用于内容元素的焦点/视口定位，而不是仅修改一个变量。</p><h2 id="s8">8｜练习与官方资料</h2><div class="exercise"><h3>练习：交互式卡片面板</h3><ol><li>制作三个可聚焦的卡片 Component，按 Tab 能依次切换。</li><li>当前获得 Focus 的卡片显示反色或不同边框。</li><li>为卡片增加 Hoverable，显示鼠标是否悬停。</li><li>为一个非按钮绘图区使用 reflect(Box) 检查鼠标点击。</li><li>加入滚轮事件，状态范围必须限制在 0 到 1。</li></ol></div><ul class="source-list"><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/guide/events-and-focus" target="_blank" rel="noreferrer">Events, Focus & Mouse（v7.0.3）</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/en/v7.0.3/guide/cookbook" target="_blank" rel="noreferrer">Cookbook：鼠标 hit-testing 与 reflect(Box)</a></li><li><a href="https://arthursonzogni.github.io/FTXUI/api/class/componentbase" target="_blank" rel="noreferrer">ComponentBase：Focused、Active、Focusable、TakeFocus</a></li></ul><div class="footer-nav"><a href="05_Event与快捷键.html">← 上一课：第五课：Event 事件系统与键盘快捷键</a><a href="07_高级内置控件.html">下一课：第七课：高级内置控件——Radio、Toggle、Dropdown、Slider →</a></div></article></main></div><footer class="site-footer">FTXUI 学习资料 · 版本基准 v7.0.3 · 内容为教学整理，请以本地安装版本与官方 API 文档为准。</footer><button class="backtop" type="button" aria-label="回到顶部">↑</button><script>
+(function(){
+ const bar=document.querySelector('.progressline');
+ function update(){if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?(d.scrollTop/max*100):0)+'%';}
+ window.addEventListener('scroll',update,{passive:true});update();
+ document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+   const code=btn.closest('.code-wrap').querySelector('code'); const text=code.innerText;
+   try{await navigator.clipboard.writeText(text);btn.textContent='已复制';}
+   catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();btn.textContent='已复制';}
+   setTimeout(()=>btn.textContent='复制代码',1300);
+ }));
+ const back=document.querySelector('.backtop');if(back)back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script></body></html>

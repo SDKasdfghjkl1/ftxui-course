@@ -1,0 +1,120 @@
+{
+  "title": "FTXUI 从零到进阶：18 课详细图解版",
+  "version_baseline": "FTXUI v7.0.3",
+  "language": "zh-CN",
+  "lessons": [
+    {
+      "number": 1,
+      "file": "01_认识FTXUI与基础渲染.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 2,
+      "file": "02_FTXUI布局系统.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 3,
+      "file": "03_FTXUI样式系统与主题设计.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 4,
+      "file": "04_FTXUI_Component交互系统.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 5,
+      "file": "05_Event与快捷键.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 6,
+      "file": "06_Focus与鼠标交互.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 7,
+      "file": "07_高级内置控件.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 8,
+      "file": "08_容器标签页与可拖动分栏.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 9,
+      "file": "09_条件组件弹窗与窗口.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 10,
+      "file": "10_状态管理与数据流.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 11,
+      "file": "11_长内容滚动与表格.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 12,
+      "file": "12_Canvas图形与数据可视化.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 13,
+      "file": "13_动画与刷新机制.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 14,
+      "file": "14_自定义ComponentBase控件.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 15,
+      "file": "15_自定义DOM_Node进阶.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 16,
+      "file": "16_App生命周期后台任务与终端集成.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 17,
+      "file": "17_工程化架构测试与排错.html",
+      "visuals": 3,
+      "beginner_guide": true
+    },
+    {
+      "number": 18,
+      "file": "18_综合项目系统监控台.html",
+      "visuals": 3,
+      "beginner_guide": true
+    }
+  ],
+  "notes": [
+    "所有插图均以内嵌 SVG 绘制，可离线打开。",
+    "终端效果图属于教学示意，不是本机 FTXUI 程序实际截屏。",
+    "API 请以目标机器实际使用的 FTXUI v7.0.3 头文件和官方文档为准。"
+  ]
+}
